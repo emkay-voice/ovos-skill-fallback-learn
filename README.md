@@ -1,0 +1,97 @@
+# <img src='icon.png' card_color='#00695C' width='50' height='50' style='vertical-align:bottom'/> Teach me
+
+**Teach the assistant answers.** It remembers what nobody could answer and asks you about it later,
+and what you teach one device, your others know too. Made for [Emkay](https://emkay.ai), works on any
+OpenVoiceOS.
+
+Built on the idea of [ovos-fallback-learn](https://github.com/OVOSHatchery/ovos-fallback-learn) by
+JarbasAI, written fresh: the answers are kept as data (never as files in the skill's own folder, which
+may not be writable), in every language, shared through My Emkay, and they open in Emkay Blocks.
+
+## Examples
+
+```
+"the answer to what's the cat called is Whiskers"
+"when I say good night, you say sleep well"
+"if someone asks where are the spare keys, the answer is in the blue bowl"
+"always: when I say hello, you say hi there"       "always" - see below
+"let's learn"                                      it asks about what it couldn't answer
+"what have you learned?"
+"forget the answer to what's the cat called"
+
+"svaret på hvad hedder katten er Mis", "når jeg siger godnat, så siger du sov godt",
+"lad os lære", "hvad har du lært?", "glem svaret på hvad hedder katten"      (Danish)
+```
+
+Teach the same question again with another answer, and it has both – and picks one each time.
+
+## Where learned answers come in
+
+**Last.** A learned answer is tried right before "I don't understand" (a fallback at priority 95), so it
+only fills the holes: it never takes a question from a skill that can answer it. Say **"always"** when
+you teach it (or tick *Always* in the control panel), and the question becomes this skill's own intent
+– then it wins, also over other skills.
+
+What is said is matched the same way it was taught, near enough the same way, or with slots: teach
+*"when is {name}'s birthday"* in the control panel, and *"{name}"* in the answer is filled in.
+
+## Let's learn
+
+Every question nobody could answer is remembered (on this device only, the last 100; switch it off in
+the control panel). *"Let's learn"* goes through them – the ones asked most first – and asks: *"Earlier
+someone asked: when does the bin lorry come. What should I answer?"* Answer it, say *"skip"*, *"forget
+it"*, or *"stop"*.
+
+## On all your devices
+
+With [My Emkay](https://github.com/emkay-voice/ovos-PHAL-plugin-sync) what you teach one Emkay, your
+others know too – and what you forget, they forget. Each answer is shared on its own
+(`ovos.sync.set`, the skill id as `ns`), the newest change winning. Without the sync plugin the skill
+just remembers on the one device, and when the device joins others, what it learned comes along.
+
+The questions nobody could answer stay on the device they were asked on.
+
+## Make it a skill – Emkay Blocks
+
+The control panel's **Download for Emkay Blocks** gives a project file: open it at
+[blocks.emkay.ai](https://blocks.emkay.ai) → *Skill* → *Open*, and every learned answer is a *"When
+someone asks … the answer is …"* block, with all the ways of asking it. Change it, add to it, give it a
+picture or a sound – and you have made a skill of your own.
+
+## Settings
+
+In the control panel (*Teach me*, under Everyday): teach an answer by typing, change or forget what it
+has learned, answer what nobody could answer, download for Emkay Blocks, and:
+
+- **Remember what nobody could answer** – on by default.
+- **Questions per "let's learn"** – 5.
+
+## For developers
+
+On the bus (each answered as `<type>.response`), all under `ovos.fallback_learn.`: `answers`,
+`questions`, `teach` `{question, answer, always}`, `answer` `{id, answer}` (an unanswered question),
+`edit` `{id, questions?, answers?, always?}` (several separated by " · "), `forget` `{id}`, `skip`
+`{id}`, `clear`, `export` → `{data: base64 project file, count}`.
+
+The data is in the skill's data folder: `learned.json` and `unanswered.json`.
+
+## Languages
+
+Catalan, Danish, Dutch, English, French, Galician, German, Italian, Norwegian (bokmål), Portuguese
+(Brazil and Portugal), Spanish, Swedish and Basque. Everything except English and Danish is machine
+translated and only loosely read through by a native Dane – corrections are very welcome.
+
+## Category
+
+**Productivity**
+
+## Tags
+
+#learning #answers #fallback #family #emkay
+
+## License
+
+Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
+
+The idea comes from [ovos-fallback-learn](https://github.com/OVOSHatchery/ovos-fallback-learn) by
+JarbasAI (Apache-2.0).

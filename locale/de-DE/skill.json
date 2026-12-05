@@ -1,0 +1,26 @@
+{
+  "skill_id": "ovos-skill-fallback-learn.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-fallback-learn",
+  "package_name": "ovos-skill-fallback-learn",
+  "pip_spec": "ovos-skill-fallback-learn",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Bring es mir bei",
+  "description": "Bring dem Assistenten Antworten bei: „die Antwort auf wie heißt die Katze ist Mieze“, „wenn ich gute Nacht sage, sagst du schlaf gut“. Er merkt sich, was niemand beantworten konnte, und fragt dich später – und was ein Gerät lernt, wissen deine anderen auch.",
+  "examples": [
+    "die Antwort auf wie heißt die Katze ist Mieze",
+    "wenn ich gute Nacht sage sagst du schlaf gut",
+    "lass uns lernen",
+    "was hast du gelernt?",
+    "vergiss die Antwort auf wie heißt die Katze",
+    "immer: wenn ich hallo sage sagst du hallo zurück"
+  ],
+  "tags": [
+    "emkay",
+    "Lernen",
+    "Antworten",
+    "Fallback",
+    "Familie"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-fallback-learn/main/icon.png"
+}

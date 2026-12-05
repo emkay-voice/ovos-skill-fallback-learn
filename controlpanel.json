@@ -1,0 +1,143 @@
+{
+ "controlpanel": 1,
+ "id": "learn",
+ "title": "learn.title",
+ "group": "everyday",
+ "order": 72,
+ "icon": "controlpanel.svg",
+ "bus": "ovos.fallback_learn.",
+ "blocks": [
+  {
+   "type": "text",
+   "text": "learn.intro"
+  },
+  {
+   "type": "form",
+   "heading": "learn.teach",
+   "query": "ovos.fallback_learn.form",
+   "save": {
+    "send": "ovos.fallback_learn.teach",
+    "label": "learn.teach_button"
+   },
+   "fields": [
+    {
+     "name": "question",
+     "label": "learn.question",
+     "type": "text"
+    },
+    {
+     "name": "answer",
+     "label": "learn.answer",
+     "type": "text"
+    },
+    {
+     "name": "always",
+     "label": "learn.always",
+     "type": "checkbox",
+     "default": false,
+     "hint": "learn.always_hint"
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "heading": "learn.learned",
+   "query": "ovos.fallback_learn.answers",
+   "key": "id",
+   "title": "{question}",
+   "text": "{answers}",
+   "empty": "learn.learned_empty",
+   "refresh": 10,
+   "rename": {
+    "field": "answers",
+    "send": "ovos.fallback_learn.edit",
+    "label": "learn.change",
+    "max_length": 300
+   },
+   "actions": [
+    {
+     "label": "learn.forget",
+     "send": "ovos.fallback_learn.forget",
+     "done": "learn.forgotten"
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "heading": "learn.open",
+   "query": "ovos.fallback_learn.questions",
+   "key": "id",
+   "title": "{question}",
+   "meta": "learn.open_meta",
+   "empty": "learn.open_empty",
+   "refresh": 10,
+   "rename": {
+    "field": "answer",
+    "send": "ovos.fallback_learn.answer",
+    "label": "learn.open_answer",
+    "max_length": 300
+   },
+   "actions": [
+    {
+     "label": "learn.skip",
+     "send": "ovos.fallback_learn.skip",
+     "done": "learn.skipped"
+    }
+   ]
+  },
+  {
+   "type": "actions",
+   "actions": [
+    {
+     "label": "learn.clear",
+     "send": "ovos.fallback_learn.clear",
+     "done": "learn.cleared"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "learn.blocks",
+   "text": "learn.blocks_text"
+  },
+  {
+   "type": "actions",
+   "actions": [
+    {
+     "label": "learn.blocks_button",
+     "download": "ovos.fallback_learn.export",
+     "file": {
+      "data": "data",
+      "name": "my-answers.emkay-blocks.json",
+      "type": "application/json"
+     }
+    }
+   ]
+  },
+  {
+   "type": "form",
+   "heading": "learn.settings",
+   "save": {
+    "settings": true
+   },
+   "fields": [
+    {
+     "name": "collect",
+     "label": "learn.collect",
+     "type": "checkbox",
+     "default": true,
+     "hint": "learn.collect_hint"
+    },
+    {
+     "name": "per_session",
+     "label": "learn.per_session",
+     "type": "slider",
+     "default": 5,
+     "min": 1,
+     "max": 20,
+     "step": 1
+    }
+   ]
+  }
+ ]
+}

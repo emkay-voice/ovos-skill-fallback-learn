@@ -1,0 +1,26 @@
+{
+  "skill_id": "ovos-skill-fallback-learn.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-fallback-learn",
+  "package_name": "ovos-skill-fallback-learn",
+  "pip_spec": "ovos-skill-fallback-learn",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Leer het me",
+  "description": "Leer de assistent antwoorden: „het antwoord op hoe heet de kat is Minoes”, „als ik welterusten zeg, zeg jij slaap lekker”. Hij onthoudt wat niemand kon beantwoorden en vraagt het je later – en wat je één apparaat leert, weten je andere ook.",
+  "examples": [
+    "het antwoord op hoe heet de kat is Minoes",
+    "als ik welterusten zeg zeg jij slaap lekker",
+    "laten we leren",
+    "wat heb je geleerd?",
+    "vergeet het antwoord op hoe heet de kat",
+    "altijd: als ik hallo zeg zeg jij hoi"
+  ],
+  "tags": [
+    "emkay",
+    "leren",
+    "antwoorden",
+    "fallback",
+    "gezin"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-fallback-learn/main/icon.png"
+}

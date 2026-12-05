@@ -1,0 +1,47 @@
+{
+ "say": {
+  "learned": [
+   "Uppfattat. När någon frågar {question} säger jag {answer}.",
+   "Inlärt: {question} – {answer}."
+  ],
+  "learned_always": "Uppfattat – och det är alltid mitt nu: {question} – {answer}.",
+  "not_understood": "Jag uppfattade inte både frågan och svaret. Försök: svaret på … är …",
+  "nothing_to_learn": "Det finns inget jag inte kunde svara på just nu. Fråga mig något svårt!",
+  "ask": [
+   "Tidigare frågade någon: {question}. Vad ska jag svara?",
+   "Den här visste jag inte: {question}. Vad är svaret?"
+  ],
+  "learn_done": "Det var allt för nu. Jag lärde mig {count} nya. {left} väntar till en annan gång.",
+  "not_known": "Jag har inte lärt mig något om {question}.",
+  "forgotten": "Glömt: {question}.",
+  "nothing_learned": "Jag har inte lärt mig något än. Säg: svaret på … är …",
+  "learned_list": "Jag har lärt mig {count} svar – till exempel {some}.",
+  "and": "och"
+ },
+ "words": {
+  "always": [
+   "alltid"
+  ],
+  "skip": [
+   "hoppa över",
+   "nästa",
+   "vet inte",
+   "det vet jag inte"
+  ],
+  "stop": [
+   "stopp",
+   "sluta",
+   "det räcker",
+   "inte fler",
+   "senare"
+  ],
+  "forget": [
+   "glöm det",
+   "strunta i det"
+  ]
+ },
+ "blocks": {
+  "title": "Mina svar",
+  "description": "Svaren jag lärt min assistent – nu som min egen skill."
+ }
+}

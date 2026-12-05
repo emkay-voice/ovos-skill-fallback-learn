@@ -1,0 +1,26 @@
+{
+  "skill_id": "ovos-skill-fallback-learn.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-fallback-learn",
+  "package_name": "ovos-skill-fallback-learn",
+  "pip_spec": "ovos-skill-fallback-learn",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Insegnami",
+  "description": "Insegna risposte all'assistente: «la risposta a come si chiama il gatto è Micio», «quando dico buonanotte tu dici dormi bene». Ricorda ciò a cui nessuno ha saputo rispondere e te lo chiede dopo, e ciò che impara un dispositivo lo sanno anche gli altri.",
+  "examples": [
+    "la risposta a come si chiama il gatto è Micio",
+    "quando dico buonanotte tu dici dormi bene",
+    "impariamo",
+    "cosa hai imparato?",
+    "dimentica la risposta a come si chiama il gatto",
+    "sempre: quando dico ciao tu dici ciao ciao"
+  ],
+  "tags": [
+    "emkay",
+    "apprendimento",
+    "risposte",
+    "fallback",
+    "famiglia"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-fallback-learn/main/icon.png"
+}

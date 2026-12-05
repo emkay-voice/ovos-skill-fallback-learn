@@ -1,0 +1,46 @@
+{
+ "say": {
+  "learned": [
+   "Entendido. Cando alguén pregunte {question}, direi {answer}.",
+   "Aprendido: {question} – {answer}."
+  ],
+  "learned_always": "Entendido, e agora sempre é meu: {question} – {answer}.",
+  "not_understood": "Non collín a pregunta e a resposta. Proba: a resposta a … é …",
+  "nothing_to_learn": "Agora mesmo non hai nada que non soubese responder. Pregúntame algo difícil!",
+  "ask": [
+   "Antes alguén preguntou: {question}. Que debo responder?",
+   "Esta non a sabía: {question}. Cal é a resposta?"
+  ],
+  "learn_done": "Iso é todo por agora. Aprendín {count} novas. Quedan {left} para outra vez.",
+  "not_known": "Non aprendín nada sobre {question}.",
+  "forgotten": "Esquecido: {question}.",
+  "nothing_learned": "Aínda non aprendín nada. Di: a resposta a … é …",
+  "learned_list": "Aprendín {count} respostas, por exemplo {some}.",
+  "and": "e"
+ },
+ "words": {
+  "always": [
+   "sempre"
+  ],
+  "skip": [
+   "salta",
+   "seguinte",
+   "non sei",
+   "nin idea"
+  ],
+  "stop": [
+   "para",
+   "abonda",
+   "xa chega",
+   "máis tarde"
+  ],
+  "forget": [
+   "esquéceo",
+   "déixao"
+  ]
+ },
+ "blocks": {
+  "title": "As miñas respostas",
+  "description": "As respostas que lle ensinei ao meu asistente, agora como skill propia."
+ }
+}

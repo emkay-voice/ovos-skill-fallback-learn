@@ -1,0 +1,26 @@
+{
+  "skill_id": "ovos-skill-fallback-learn.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-fallback-learn",
+  "package_name": "ovos-skill-fallback-learn",
+  "pip_spec": "ovos-skill-fallback-learn",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Irakatsi iezadazu",
+  "description": "Irakatsi erantzunak laguntzaileari: «nola du izena katuak galderaren erantzuna Mixi da», «gabon esaten dudanean ondo lo egin esaten duzu». Inork erantzun ezin izan zuena gogoratzen du eta gero galdetzen dizu; gailu batek ikasten duena besteek ere badakite.",
+  "examples": [
+    "nola du izena katuak galderaren erantzuna Mixi da",
+    "gabon esaten dudanean ondo lo egin esaten duzu",
+    "ikas dezagun",
+    "zer ikasi duzu?",
+    "ahaztu nola du izena katuak galderaren erantzuna",
+    "beti: kaixo esaten dudanean kaixo kaixo esaten duzu"
+  ],
+  "tags": [
+    "emkay",
+    "ikasketa",
+    "erantzunak",
+    "fallback",
+    "familia"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-fallback-learn/main/icon.png"
+}

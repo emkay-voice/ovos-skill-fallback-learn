@@ -1,0 +1,49 @@
+{
+ "say": {
+  "learned": [
+   "Got it. When someone asks {question}, I'll say {answer}.",
+   "Learned: {question} - {answer}."
+  ],
+  "learned_always": "Got it - and that's always mine now: {question} - {answer}.",
+  "not_understood": "I didn't catch both the question and the answer. Try: the answer to ... is ...",
+  "nothing_to_learn": "There's nothing I couldn't answer just now. Ask me something hard!",
+  "ask": [
+   "Earlier someone asked: {question}. What should I answer?",
+   "I didn't know this one: {question}. What's the answer?"
+  ],
+  "learn_done": "That's it for now. I learned {count} new. {left} left for another time.",
+  "not_known": "I haven't learned anything about {question}.",
+  "forgotten": "Forgotten: {question}.",
+  "nothing_learned": "I haven't learned anything yet. Say: the answer to ... is ...",
+  "learned_list": "I've learned {count} answers - for example {some}.",
+  "and": "and"
+ },
+ "words": {
+  "always": [
+   "always"
+  ],
+  "skip": [
+   "skip",
+   "next",
+   "pass",
+   "don't know",
+   "i don't know"
+  ],
+  "stop": [
+   "stop",
+   "enough",
+   "that's enough",
+   "no more",
+   "later"
+  ],
+  "forget": [
+   "forget it",
+   "ignore it",
+   "never mind"
+  ]
+ },
+ "blocks": {
+  "title": "My answers",
+  "description": "The answers I taught my assistant - now a skill of my own."
+ }
+}

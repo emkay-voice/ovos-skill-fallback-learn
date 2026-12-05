@@ -1,0 +1,49 @@
+{
+ "say": {
+  "learned": [
+   "Verstanden. Wenn jemand {question} fragt, sage ich: {answer}",
+   "Gelernt: {question} – {answer}"
+  ],
+  "learned_always": "Verstanden – und das gehört jetzt immer mir: {question} – {answer}",
+  "not_understood": "Ich habe nicht Frage und Antwort verstanden. Versuch: die Antwort auf … ist …",
+  "nothing_to_learn": "Gerade gibt es nichts, was ich nicht beantworten konnte. Frag mich etwas Schweres!",
+  "ask": [
+   "Vorhin hat jemand gefragt: {question}. Was soll ich antworten?",
+   "Das wusste ich nicht: {question}. Was ist die Antwort?"
+  ],
+  "learn_done": "Das war's fürs Erste. Ich habe {count} Neue gelernt. {left} warten auf ein andermal.",
+  "not_known": "Über {question} habe ich nichts gelernt.",
+  "forgotten": "Vergessen: {question}.",
+  "nothing_learned": "Ich habe noch nichts gelernt. Sag: die Antwort auf … ist …",
+  "learned_list": "Ich habe {count} Antworten gelernt – zum Beispiel {some}.",
+  "and": "und"
+ },
+ "words": {
+  "always": [
+   "immer"
+  ],
+  "skip": [
+   "überspringen",
+   "weiter",
+   "nächste",
+   "weiß nicht",
+   "keine ahnung"
+  ],
+  "stop": [
+   "stopp",
+   "genug",
+   "das reicht",
+   "keine mehr",
+   "später"
+  ],
+  "forget": [
+   "vergiss es",
+   "egal",
+   "lass es"
+  ]
+ },
+ "blocks": {
+  "title": "Meine Antworten",
+  "description": "Die Antworten, die ich meinem Assistenten beigebracht habe – jetzt als eigener Skill."
+ }
+}

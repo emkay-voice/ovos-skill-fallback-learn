@@ -1,0 +1,7 @@
+the answer to {question} is {answer}
+the answer for {question} is {answer}
+when i say {question} (you say|say|answer) {answer}
+when i say {question} then (you say|say|answer) {answer}
+if (someone|anyone) asks {question} (say|answer) {answer}
+if (someone|anyone) asks {question} the answer is {answer}
+learn that {question} is answered with {answer}

@@ -1,0 +1,45 @@
+{
+ "say": {
+  "learned": [
+   "Ulertuta. Norbaitek {question} galdetzen duenean, {answer} esango dut.",
+   "Ikasita: {question} – {answer}."
+  ],
+  "learned_always": "Ulertuta, eta orain beti nirea da: {question} – {answer}.",
+  "not_understood": "Ez ditut galdera eta erantzuna harrapatu. Saiatu: … galderaren erantzuna … da",
+  "nothing_to_learn": "Oraintxe ez dago erantzun ezin izan dudan ezer. Galdetu zerbait zaila!",
+  "ask": [
+   "Lehenago norbaitek galdetu du: {question}. Zer erantzun behar dut?",
+   "Hau ez nekien: {question}. Zein da erantzuna?"
+  ],
+  "learn_done": "Hori da oraingoz. {count} berri ikasi ditut. {left} geratzen dira beste baterako.",
+  "not_known": "Ez dut ezer ikasi {question} buruz.",
+  "forgotten": "Ahaztuta: {question}.",
+  "nothing_learned": "Oraindik ez dut ezer ikasi. Esan: … galderaren erantzuna … da",
+  "learned_list": "{count} erantzun ikasi ditut, adibidez {some}.",
+  "and": "eta"
+ },
+ "words": {
+  "always": [
+   "beti"
+  ],
+  "skip": [
+   "salto",
+   "hurrengoa",
+   "ez dakit"
+  ],
+  "stop": [
+   "gelditu",
+   "nahikoa",
+   "aski da",
+   "gero"
+  ],
+  "forget": [
+   "ahaztu",
+   "utzi"
+  ]
+ },
+ "blocks": {
+  "title": "Nire erantzunak",
+  "description": "Nire laguntzaileari irakatsitako erantzunak, orain nire skill gisa."
+ }
+}

@@ -1,0 +1,6 @@
+svaret på {question} er {answer}
+når jeg siger {question} (så siger du|siger du|så svarer du|svarer du) {answer}
+hvis nogen spørger {question} (så svar|svar|så siger du|siger du) {answer}
+hvis nogen spørger {question} er svaret {answer}
+lær at {question} svares med {answer}
+når nogen spørger {question} er svaret {answer}

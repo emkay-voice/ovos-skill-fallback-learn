@@ -1,0 +1,46 @@
+{
+ "say": {
+  "learned": [
+   "Entendi. Quando alguém perguntar {question}, vou dizer {answer}.",
+   "Aprendido: {question} – {answer}."
+  ],
+  "learned_always": "Entendi, e agora é sempre meu: {question} – {answer}.",
+  "not_understood": "Não peguei a pergunta e a resposta. Tente: a resposta para … é …",
+  "nothing_to_learn": "Agora não há nada que eu não tenha sabido responder. Me pergunte algo difícil!",
+  "ask": [
+   "Antes alguém perguntou: {question}. O que devo responder?",
+   "Esta eu não sabia: {question}. Qual é a resposta?"
+  ],
+  "learn_done": "Por agora é tudo. Aprendi {count} novas. Ficam {left} para outra vez.",
+  "not_known": "Não aprendi nada sobre {question}.",
+  "forgotten": "Esquecido: {question}.",
+  "nothing_learned": "Ainda não aprendi nada. Diga: a resposta para … é …",
+  "learned_list": "Aprendi {count} respostas, por exemplo {some}.",
+  "and": "e"
+ },
+ "words": {
+  "always": [
+   "sempre"
+  ],
+  "skip": [
+   "pula",
+   "pular",
+   "próxima",
+   "não sei"
+  ],
+  "stop": [
+   "para",
+   "chega",
+   "já chega",
+   "mais tarde"
+  ],
+  "forget": [
+   "esquece",
+   "deixa pra lá"
+  ]
+ },
+ "blocks": {
+  "title": "Minhas respostas",
+  "description": "As respostas que ensinei ao meu assistente, agora como minha própria skill."
+ }
+}

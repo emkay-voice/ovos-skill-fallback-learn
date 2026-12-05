@@ -1,0 +1,5 @@
+la respuesta a {question} es {answer}
+cuando digo {question} (tú dices|dices|respondes) {answer}
+si alguien pregunta {question} (di|responde) {answer}
+si alguien pregunta {question} la respuesta es {answer}
+aprende que a {question} se responde {answer}

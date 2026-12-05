@@ -1,0 +1,26 @@
+{
+  "skill_id": "ovos-skill-fallback-learn.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-fallback-learn",
+  "package_name": "ovos-skill-fallback-learn",
+  "pip_spec": "ovos-skill-fallback-learn",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Ensenya'm",
+  "description": "Ensenya respostes a l'assistent: «la resposta a com es diu el gat és Mixa», «quan dic bona nit tu dius que descansis». Recorda el que ningú va saber respondre i t'ho pregunta després, i el que aprèn un dispositiu ho saben també els altres.",
+  "examples": [
+    "la resposta a com es diu el gat és Mixa",
+    "quan dic bona nit tu dius que descansis",
+    "aprenem",
+    "què has après?",
+    "oblida la resposta a com es diu el gat",
+    "sempre: quan dic hola tu dius holeta"
+  ],
+  "tags": [
+    "emkay",
+    "aprenentatge",
+    "respostes",
+    "fallback",
+    "família"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-fallback-learn/main/icon.png"
+}

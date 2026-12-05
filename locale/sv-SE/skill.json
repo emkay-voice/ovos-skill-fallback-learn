@@ -1,0 +1,26 @@
+{
+  "skill_id": "ovos-skill-fallback-learn.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-fallback-learn",
+  "package_name": "ovos-skill-fallback-learn",
+  "pip_spec": "ovos-skill-fallback-learn",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Lär mig",
+  "description": "Lär assistenten svar: »svaret på vad heter katten är Misse«, »när jag säger god natt så säger du sov gott«. Den minns det ingen kunde svara på och frågar dig senare – och det du lär en enhet vet dina andra också.",
+  "examples": [
+    "svaret på vad heter katten är Misse",
+    "när jag säger god natt så säger du sov gott",
+    "nu lär vi oss",
+    "vad har du lärt dig?",
+    "glöm svaret på vad heter katten",
+    "alltid: när jag säger hej så säger du hejsan"
+  ],
+  "tags": [
+    "emkay",
+    "lärande",
+    "svar",
+    "fallback",
+    "familj"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-fallback-learn/main/icon.png"
+}

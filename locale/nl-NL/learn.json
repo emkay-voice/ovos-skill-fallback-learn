@@ -1,0 +1,47 @@
+{
+ "say": {
+  "learned": [
+   "Begrepen. Als iemand {question} vraagt, zeg ik {answer}.",
+   "Geleerd: {question} – {answer}."
+  ],
+  "learned_always": "Begrepen – en dat is nu altijd van mij: {question} – {answer}.",
+  "not_understood": "Ik ving de vraag en het antwoord niet allebei op. Probeer: het antwoord op … is …",
+  "nothing_to_learn": "Er is nu niets wat ik niet kon beantwoorden. Vraag me iets moeilijks!",
+  "ask": [
+   "Eerder vroeg iemand: {question}. Wat moet ik antwoorden?",
+   "Deze wist ik niet: {question}. Wat is het antwoord?"
+  ],
+  "learn_done": "Dat was het voor nu. Ik heb er {count} bijgeleerd. {left} wachten tot een andere keer.",
+  "not_known": "Ik heb niets geleerd over {question}.",
+  "forgotten": "Vergeten: {question}.",
+  "nothing_learned": "Ik heb nog niets geleerd. Zeg: het antwoord op … is …",
+  "learned_list": "Ik heb {count} antwoorden geleerd – bijvoorbeeld {some}.",
+  "and": "en"
+ },
+ "words": {
+  "always": [
+   "altijd"
+  ],
+  "skip": [
+   "overslaan",
+   "volgende",
+   "weet niet",
+   "geen idee"
+  ],
+  "stop": [
+   "stop",
+   "genoeg",
+   "zo is het genoeg",
+   "niet meer",
+   "later"
+  ],
+  "forget": [
+   "laat maar",
+   "vergeet het"
+  ]
+ },
+ "blocks": {
+  "title": "Mijn antwoorden",
+  "description": "De antwoorden die ik mijn assistent heb geleerd – nu als eigen skill."
+ }
+}

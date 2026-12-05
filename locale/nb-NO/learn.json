@@ -1,0 +1,47 @@
+{
+ "say": {
+  "learned": [
+   "Skjønner. Når noen spør {question}, sier jeg {answer}.",
+   "Lært: {question} – {answer}."
+  ],
+  "learned_always": "Skjønner – og det er alltid mitt nå: {question} – {answer}.",
+  "not_understood": "Jeg fikk ikke med meg både spørsmålet og svaret. Prøv: svaret på … er …",
+  "nothing_to_learn": "Det er ingenting jeg ikke kunne svare på akkurat nå. Spør meg om noe vanskelig!",
+  "ask": [
+   "Tidligere spurte noen: {question}. Hva skal jeg svare?",
+   "Denne visste jeg ikke: {question}. Hva er svaret?"
+  ],
+  "learn_done": "Det var alt for nå. Jeg lærte {count} nye. {left} venter til en annen gang.",
+  "not_known": "Jeg har ikke lært noe om {question}.",
+  "forgotten": "Glemt: {question}.",
+  "nothing_learned": "Jeg har ikke lært noe ennå. Si: svaret på … er …",
+  "learned_list": "Jeg har lært {count} svar – for eksempel {some}.",
+  "and": "og"
+ },
+ "words": {
+  "always": [
+   "alltid"
+  ],
+  "skip": [
+   "hopp over",
+   "neste",
+   "vet ikke",
+   "det vet jeg ikke"
+  ],
+  "stop": [
+   "stopp",
+   "nok",
+   "det holder",
+   "ikke flere",
+   "senere"
+  ],
+  "forget": [
+   "glem det",
+   "drit i det"
+  ]
+ },
+ "blocks": {
+  "title": "Mine svar",
+  "description": "Svarene jeg har lært assistenten min – nå som min egen skill."
+ }
+}

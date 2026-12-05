@@ -1,0 +1,26 @@
+{
+  "skill_id": "ovos-skill-fallback-learn.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-fallback-learn",
+  "package_name": "ovos-skill-fallback-learn",
+  "pip_spec": "ovos-skill-fallback-learn",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Teach me",
+  "description": "Teach the assistant answers: \"the answer to what's the cat called is Whiskers\", \"when I say good night, you say sleep well\". It remembers what nobody could answer and asks you about it later - and what you teach one device, your others know too.",
+  "examples": [
+    "the answer to what's the cat called is Whiskers",
+    "when I say good night you say sleep well",
+    "let's learn",
+    "what have you learned?",
+    "forget the answer to what's the cat called",
+    "always: when I say hello you say hi there"
+  ],
+  "tags": [
+    "emkay",
+    "learning",
+    "answers",
+    "fallback",
+    "family"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-fallback-learn/main/icon.png"
+}

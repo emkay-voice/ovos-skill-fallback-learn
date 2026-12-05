@@ -1,0 +1,46 @@
+{
+ "say": {
+  "learned": [
+   "Entesos. Quan algú pregunti {question}, diré {answer}.",
+   "Après: {question} – {answer}."
+  ],
+  "learned_always": "Entesos, i ara sempre és meu: {question} – {answer}.",
+  "not_understood": "No he entès la pregunta i la resposta. Prova: la resposta a … és …",
+  "nothing_to_learn": "Ara mateix no hi ha res que no sabés respondre. Pregunta'm alguna cosa difícil!",
+  "ask": [
+   "Abans algú ha preguntat: {question}. Què he de respondre?",
+   "Aquesta no la sabia: {question}. Quina és la resposta?"
+  ],
+  "learn_done": "Això és tot per ara. N'he après {count} de noves. En queden {left} per a una altra vegada.",
+  "not_known": "No he après res sobre {question}.",
+  "forgotten": "Oblidat: {question}.",
+  "nothing_learned": "Encara no he après res. Digues: la resposta a … és …",
+  "learned_list": "He après {count} respostes, per exemple {some}.",
+  "and": "i"
+ },
+ "words": {
+  "always": [
+   "sempre"
+  ],
+  "skip": [
+   "salta",
+   "següent",
+   "no ho sé",
+   "ni idea"
+  ],
+  "stop": [
+   "para",
+   "prou",
+   "ja n'hi ha prou",
+   "més tard"
+  ],
+  "forget": [
+   "oblida-ho",
+   "deixa-ho"
+  ]
+ },
+ "blocks": {
+  "title": "Les meves respostes",
+  "description": "Les respostes que he ensenyat al meu assistent, ara com a skill pròpia."
+ }
+}

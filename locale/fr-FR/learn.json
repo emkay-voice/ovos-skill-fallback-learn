@@ -1,0 +1,46 @@
+{
+ "say": {
+  "learned": [
+   "Compris. Quand quelqu'un demande {question}, je dirai {answer}.",
+   "Appris : {question} – {answer}."
+  ],
+  "learned_always": "Compris – et c'est toujours à moi maintenant : {question} – {answer}.",
+  "not_understood": "Je n'ai pas saisi la question et la réponse. Essayez : la réponse à … est …",
+  "nothing_to_learn": "Il n'y a rien à quoi je n'aie pas su répondre pour l'instant. Posez-moi une question difficile !",
+  "ask": [
+   "Tout à l'heure quelqu'un a demandé : {question}. Que dois-je répondre ?",
+   "Je ne savais pas celle-ci : {question}. Quelle est la réponse ?"
+  ],
+  "learn_done": "C'est tout pour l'instant. J'en ai appris {count}. {left} attendent une autre fois.",
+  "not_known": "Je n'ai rien appris sur {question}.",
+  "forgotten": "Oublié : {question}.",
+  "nothing_learned": "Je n'ai encore rien appris. Dites : la réponse à … est …",
+  "learned_list": "J'ai appris {count} réponses – par exemple {some}.",
+  "and": "et"
+ },
+ "words": {
+  "always": [
+   "toujours"
+  ],
+  "skip": [
+   "passe",
+   "suivant",
+   "je ne sais pas",
+   "aucune idée"
+  ],
+  "stop": [
+   "stop",
+   "assez",
+   "ça suffit",
+   "plus tard"
+  ],
+  "forget": [
+   "oublie",
+   "laisse tomber"
+  ]
+ },
+ "blocks": {
+  "title": "Mes réponses",
+  "description": "Les réponses que j'ai apprises à mon assistant – maintenant mon propre skill."
+ }
+}
