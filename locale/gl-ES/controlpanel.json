@@ -27,5 +27,7 @@
  "learn.settings": "Axustes",
  "learn.collect": "Lembrar o que ninguén soubo responder",
  "learn.collect_hint": "Gárdase só neste dispositivo, para preguntalo despois.",
- "learn.per_session": "Preguntas por «imos aprender»"
+ "learn.per_session": "Preguntas por «imos aprender»",
+ "learn.answer_seconds": "Tempo para pensar (segundos)",
+ "learn.answer_seconds.hint": "Canto tempo agarda en silencio unha resposta – escoitando sen palabra de activación – antes dun recordatorio amable."
 }

@@ -27,5 +27,7 @@
  "learn.settings": "Instellingen",
  "learn.collect": "Onthoud wat niemand kon beantwoorden",
  "learn.collect_hint": "Alleen op dit apparaat bewaard, om later naar te vragen.",
- "learn.per_session": "Vragen per „laten we leren”"
+ "learn.per_session": "Vragen per „laten we leren”",
+ "learn.answer_seconds": "Bedenktijd (seconden)",
+ "learn.answer_seconds.hint": "Hoe lang er stil op een antwoord wordt gewacht – luisterend zonder activeringswoord – voor een vriendelijke herinnering."
 }

@@ -27,5 +27,7 @@
  "learn.settings": "Indstillinger",
  "learn.collect": "Husk, hvad ingen kunne svare på",
  "learn.collect_hint": "Gemmes kun på denne enhed, til at spørge om senere.",
- "learn.per_session": "Spørgsmål pr. »lad os lære«"
+ "learn.per_session": "Spørgsmål pr. »lad os lære«",
+ "learn.answer_seconds": "Betænkningstid (sekunder)",
+ "learn.answer_seconds.hint": "Hvor længe der ventes stille på et svar – og lyttes uden vækkeord – før en venlig påmindelse."
 }

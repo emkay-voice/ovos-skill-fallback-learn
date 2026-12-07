@@ -27,5 +27,7 @@
  "learn.settings": "Settings",
  "learn.collect": "Remember what nobody could answer",
  "learn.collect_hint": "Kept only on this device, to ask about later.",
- "learn.per_session": "Questions per \"let's learn\""
+ "learn.per_session": "Questions per \"let's learn\"",
+ "learn.answer_seconds": "Time to think (seconds)",
+ "learn.answer_seconds.hint": "How long it waits quietly for an answer – listening without the wake word – before a kind reminder."
 }

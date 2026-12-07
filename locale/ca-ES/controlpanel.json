@@ -27,5 +27,7 @@
  "learn.settings": "Configuració",
  "learn.collect": "Recorda el que ningú va saber respondre",
  "learn.collect_hint": "Es desa només en aquest dispositiu, per preguntar-ho després.",
- "learn.per_session": "Preguntes per «aprenem»"
+ "learn.per_session": "Preguntes per «aprenem»",
+ "learn.answer_seconds": "Temps per pensar (segons)",
+ "learn.answer_seconds.hint": "Quant de temps espera en silenci una resposta – escoltant sense paraula d'activació – abans d'un recordatori amable."
 }

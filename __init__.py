@@ -27,6 +27,7 @@ import random
 import threading
 
 from ovos_bus_client.message import Message
+from ovos_patient_listening import PatientListening
 from ovos_utils import classproperty
 from ovos_utils.process_utils import RuntimeRequirements
 from ovos_workshop.decorators import fallback_handler, intent_handler
@@ -45,7 +46,7 @@ SYNC_TIMEOUT = 2
 ALWAYS = "learned."
 
 
-class LearnSkill(FallbackSkill):
+class LearnSkill(PatientListening, FallbackSkill):
 
     @classproperty
     def runtime_requirements(self):
@@ -153,7 +154,7 @@ class LearnSkill(FallbackSkill):
         taught = 0
         try:
             for entry in questions[:int(self._setting("per_session"))]:
-                reply = self.get_response(self._line("ask", question=entry["utterance"]), num_retries=0)
+                reply = self.ask_patiently(self._line("ask", question=entry["utterance"]))
                 if not reply or self._has_word(reply, "stop"):
                     break
                 if self._has_word(reply, "skip"):

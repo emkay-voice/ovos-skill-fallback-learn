@@ -27,5 +27,7 @@
  "learn.settings": "Impostazioni",
  "learn.collect": "Ricorda ciò a cui nessuno ha saputo rispondere",
  "learn.collect_hint": "Tenuto solo su questo dispositivo, per chiederlo dopo.",
- "learn.per_session": "Domande per «impariamo»"
+ "learn.per_session": "Domande per «impariamo»",
+ "learn.answer_seconds": "Tempo per pensare (secondi)",
+ "learn.answer_seconds.hint": "Quanto aspetta in silenzio una risposta – ascoltando senza parola di attivazione – prima di un gentile promemoria."
 }
