@@ -66,6 +66,10 @@ has learned, answer what nobody could answer, download for Emkay Blocks, and:
 - **Remember what nobody could answer** – on by default.
 - **Questions per "let's learn"** – 5.
 
+**Time to think** (`answer_seconds`, 60 seconds): your answer is heard without the wake word
+while you work it out – the listener's hybrid mode, through [ovos-patient-listening](https://github.com/emkay-voice/ovos-patient-listening). After a quiet while it says "take your time", then "are you
+still there?".
+
 ## For developers
 
 On the bus (each answered as `<type>.response`), all under `ovos.fallback_learn.`: `answers`,

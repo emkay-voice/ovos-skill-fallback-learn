@@ -27,5 +27,7 @@
  "learn.settings": "Ezarpenak",
  "learn.collect": "Gogoratu inork erantzun ezin izan zuena",
  "learn.collect_hint": "Gailu honetan bakarrik gordetzen da, gero galdetzeko.",
- "learn.per_session": "Galderak «ikas dezagun» bakoitzeko"
+ "learn.per_session": "Galderak «ikas dezagun» bakoitzeko",
+ "learn.answer_seconds": "Pentsatzeko denbora (segundoak)",
+ "learn.answer_seconds.hint": "Zenbat denbora itxaroten duen isilik erantzun baten zain – esnatze-hitzik gabe entzuten – oroigarri atsegin baten aurretik."
 }

@@ -27,5 +27,7 @@
  "learn.settings": "Einstellungen",
  "learn.collect": "Merken, was niemand beantworten konnte",
  "learn.collect_hint": "Nur auf diesem Gerät gespeichert, um später danach zu fragen.",
- "learn.per_session": "Fragen pro „lass uns lernen“"
+ "learn.per_session": "Fragen pro „lass uns lernen“",
+ "learn.answer_seconds": "Bedenkzeit (Sekunden)",
+ "learn.answer_seconds.hint": "Wie lange still auf eine Antwort gewartet wird – ohne Aktivierungswort zugehört – vor einer freundlichen Erinnerung."
 }

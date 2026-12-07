@@ -27,5 +27,7 @@
  "learn.settings": "Réglages",
  "learn.collect": "Retenir ce à quoi personne n'a su répondre",
  "learn.collect_hint": "Gardé seulement sur cet appareil, pour le demander plus tard.",
- "learn.per_session": "Questions par « apprenons »"
+ "learn.per_session": "Questions par « apprenons »",
+ "learn.answer_seconds": "Temps de réflexion (secondes)",
+ "learn.answer_seconds.hint": "Combien de temps il attend une réponse en silence – en écoutant sans mot d'activation – avant un gentil rappel."
 }
