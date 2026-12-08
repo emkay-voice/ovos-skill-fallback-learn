@@ -29,5 +29,10 @@
  "learn.collect_hint": "Es desa només en aquest dispositiu, per preguntar-ho després.",
  "learn.per_session": "Preguntes per «aprenem»",
  "learn.answer_seconds": "Temps per pensar (segons)",
- "learn.answer_seconds.hint": "Quant de temps espera en silenci una resposta – escoltant sense paraula d'activació – abans d'un recordatori amable."
+ "learn.answer_seconds.hint": "Quant de temps espera en silenci una resposta – escoltant sense paraula d'activació – abans d'un recordatori amable.",
+ "learn.keep": "Guarda el que sap",
+ "learn.keep_text": "Tot el que ha après, per guardar-ho: com a fitxer per desar, moure o recuperar més tard, o com a pàgina per imprimir i desar al calaix.",
+ "learn.json_button": "Baixa com a fitxer (JSON)",
+ "learn.pdf_button": "Baixa una pàgina per imprimir (PDF)",
+ "learn.import": "Recupera-ho"
 }

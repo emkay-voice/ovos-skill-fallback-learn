@@ -29,5 +29,10 @@
  "learn.collect_hint": "Gailu honetan bakarrik gordetzen da, gero galdetzeko.",
  "learn.per_session": "Galderak «ikas dezagun» bakoitzeko",
  "learn.answer_seconds": "Pentsatzeko denbora (segundoak)",
- "learn.answer_seconds.hint": "Zenbat denbora itxaroten duen isilik erantzun baten zain – esnatze-hitzik gabe entzuten – oroigarri atsegin baten aurretik."
+ "learn.answer_seconds.hint": "Zenbat denbora itxaroten duen isilik erantzun baten zain – esnatze-hitzik gabe entzuten – oroigarri atsegin baten aurretik.",
+ "learn.keep": "Gorde dakiena",
+ "learn.keep_text": "Ikasi duen guztia, gordetzeko: fitxategi gisa gorde, mugitu edo geroago berreskuratzeko, edo orri gisa inprimatu eta tiraderan gordetzeko.",
+ "learn.json_button": "Deskargatu fitxategi gisa (JSON)",
+ "learn.pdf_button": "Deskargatu inprimatzeko orria (PDF)",
+ "learn.import": "Berreskuratu"
 }

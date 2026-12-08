@@ -16,7 +16,19 @@
   "forgotten": "Oblidat: {question}.",
   "nothing_learned": "Encara no he après res. Digues: la resposta a … és …",
   "learned_list": "He après {count} respostes, per exemple {some}.",
-  "and": "i"
+  "and": "i",
+  "not_nice": "Prefereixo no aprendre això. Siguem amables.",
+  "not_always": "Ho he après, però no com a sempre: {question} s'ha de quedar amb l'habilitat a la qual pertany.",
+  "remembered": [
+   "Ho recordaré. {fact}",
+   "Entesos. {fact}"
+  ],
+  "wrong_ask": [
+   "Perdó. Quina és la resposta correcta a {question}?",
+   "Ai. Què hauria d'haver respost a {question}?"
+  ],
+  "wrong_nothing": "No estic segur de quina resposta vols dir. Torna a preguntar i digues això està malament just després.",
+  "wrong_learned": "Gràcies. A partir d'ara: {question}: {answer}."
  },
  "words": {
   "always": [
@@ -37,10 +49,54 @@
   "forget": [
    "oblida-ho",
    "deixa-ho"
+  ],
+  "protected": [
+   "para",
+   "stop",
+   "cancel·la",
+   "hey emkay",
+   "hey mycroft",
+   "desconnecta't",
+   "connecta't",
+   "què ha passat",
+   "desperta't"
+  ],
+  "wrong": [
+   "això està malament",
+   "això no és correcte",
+   "això no és veritat",
+   "resposta incorrecta",
+   "no això està malament",
+   "estava malament"
   ]
  },
  "blocks": {
   "title": "Les meves respostes",
   "description": "Les respostes que he ensenyat al meu assistent, ara com a skill pròpia."
+ },
+ "remember": {
+  "answer": "{subject} és {answer}.",
+  "swap": {
+   "nostre": "vostre",
+   "nostra": "vostra",
+   "meu": "teu",
+   "meva": "teva"
+  },
+  "ask": [
+   "què és",
+   "qui és",
+   "on és",
+   "quan és",
+   "quin és",
+   "quina és",
+   "com es diu",
+   "digues me",
+   "saps"
+  ]
+ },
+ "print": {
+  "title": "El que he après",
+  "intro": "{count} respostes apreses per l'assistent, a {date}.",
+  "also_asked": "També es pregunta"
  }
 }

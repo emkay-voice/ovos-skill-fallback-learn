@@ -31,7 +31,7 @@ def test_slots(learned):
 def test_kept_on_disk(learned, tmp_path):
     learned.teach("hvad hedder katten", "Mis.", "da")
     learned.note_unanswered("hvornår kommer skraldebilen", "da")
-    again = Learned(tmp_path)
+    again = Learned(tmp_path, clock=learned.clock)
     assert again.match("hvad hedder katten", "da")[0]["answers"] == ["Mis."]
     assert again.open_questions("da")[0]["utterance"] == "hvornår kommer skraldebilen"
 
@@ -80,3 +80,32 @@ def test_edit(learned):
     learned.edit(item["id"], answers=["Mis.", " Missekat. "], always=True)
     assert item["answers"] == ["Mis.", "Missekat."] and item["always"] is True
     assert learned.edit("nope") is None
+
+
+def test_one_word_is_not_kept(learned):
+    learned.note_unanswered("hmm", "en")
+    learned.note_unanswered("weather", "en")
+    assert learned.open_questions("en") == []
+
+
+def test_open_questions_grow_old(learned):
+    learned.note_unanswered("when does the bin lorry come", "en")
+    learned.clock.t += 31 * 86400
+    assert learned.open_questions("en") == []
+
+
+def test_found_without_the_question_words(learned):
+    learned.teach("our dentist", "Your dentist is Dr Hansen.", "en", always=True, subject=True)
+    prefixes = ["who is", "what is", "what's"]
+    assert learned.match("who is our dentist", "en", prefixes)[0]["subject"] is True
+    assert learned.match("who is our dentist", "en")[0] is None
+
+
+def test_import_takes_the_newest(learned):
+    item = learned.teach("good night", "Sleep well.", "en")
+    old = dict(item, answers=["Old."], t=1.0)
+    new = {"id": "n1", "lang": "en", "questions": ["hello"], "answers": ["Hi."], "t": 5.0}
+    taken = learned.import_file({"emkayLearned": 1, "items": [old, new, {"bad": 1}, {"id": "x", "deleted": True}]})
+    assert [i["id"] for i in taken] == ["n1"]
+    assert learned.items[item["id"]]["answers"] == ["Sleep well."]
+    assert learned.import_file([new], check=lambda i: False) == []

@@ -115,6 +115,43 @@
    ]
   },
   {
+   "type": "text",
+   "heading": "learn.keep",
+   "text": "learn.keep_text"
+  },
+  {
+   "type": "actions",
+   "actions": [
+    {
+     "label": "learn.json_button",
+     "download": "ovos.fallback_learn.export_json",
+     "file": {
+      "data": "data",
+      "name": "what-i-have-learned.json",
+      "type": "application/json"
+     }
+    },
+    {
+     "label": "learn.pdf_button",
+     "download": "ovos.fallback_learn.export_pdf",
+     "file": {
+      "data": "data",
+      "name": "what-i-have-learned.pdf",
+      "type": "application/pdf"
+     }
+    }
+   ]
+  },
+  {
+   "type": "upload",
+   "heading": "learn.import",
+   "send": "ovos.fallback_learn.import",
+   "accept": [
+    ".json"
+   ],
+   "max_mb": 5
+  },
+  {
    "type": "form",
    "heading": "learn.settings",
    "save": {

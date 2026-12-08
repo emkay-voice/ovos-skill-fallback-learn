@@ -16,7 +16,19 @@
   "forgotten": "Forgotten: {question}.",
   "nothing_learned": "I haven't learned anything yet. Say: the answer to ... is ...",
   "learned_list": "I've learned {count} answers - for example {some}.",
-  "and": "and"
+  "and": "and",
+  "not_nice": "I'd rather not learn that one. Let's keep it friendly.",
+  "not_always": "I've learned it - but not as always: {question} has to stay with the skill it belongs to.",
+  "remembered": [
+   "I'll remember that. {fact}",
+   "Got it. {fact}"
+  ],
+  "wrong_ask": [
+   "Sorry. What's the right answer to {question}?",
+   "Oops. What should I have said to {question}?"
+  ],
+  "wrong_nothing": "I'm not sure which answer you mean. Ask again, and say that's wrong right after.",
+  "wrong_learned": "Thanks - from now on, {question}: {answer}."
  },
  "words": {
   "always": [
@@ -40,10 +52,59 @@
    "forget it",
    "ignore it",
    "never mind"
+  ],
+  "protected": [
+   "stop",
+   "cancel",
+   "hey emkay",
+   "hey mycroft",
+   "go offline",
+   "go online",
+   "what happened",
+   "what just happened",
+   "wake up"
+  ],
+  "wrong": [
+   "that's wrong",
+   "that is wrong",
+   "that's not right",
+   "that is not right",
+   "wrong answer",
+   "no that's wrong",
+   "that's not true"
   ]
  },
  "blocks": {
   "title": "My answers",
   "description": "The answers I taught my assistant - now a skill of my own."
+ },
+ "remember": {
+  "answer": "{subject} is {answer}.",
+  "swap": {
+   "our": "your",
+   "my": "your",
+   "your": "my"
+  },
+  "ask": [
+   "what is",
+   "what's",
+   "who is",
+   "who's",
+   "where is",
+   "where's",
+   "when is",
+   "when's",
+   "which is",
+   "what are",
+   "who are",
+   "where are",
+   "tell me",
+   "do you know"
+  ]
+ },
+ "print": {
+  "title": "What I have learned",
+  "intro": "{count} answers taught to the assistant, as of {date}.",
+  "also_asked": "Also asked as"
  }
 }

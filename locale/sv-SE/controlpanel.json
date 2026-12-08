@@ -29,5 +29,10 @@
  "learn.collect_hint": "Sparas bara på den här enheten, för att fråga om senare.",
  "learn.per_session": "Frågor per »nu lär vi oss«",
  "learn.answer_seconds": "Betänketid (sekunder)",
- "learn.answer_seconds.hint": "Hur länge den väntar tyst på ett svar – och lyssnar utan väckningsord – innan en vänlig påminnelse."
+ "learn.answer_seconds.hint": "Hur länge den väntar tyst på ett svar – och lyssnar utan väckningsord – innan en vänlig påminnelse.",
+ "learn.keep": "Spara det den vet",
+ "learn.keep_text": "Allt den har lärt sig, att spara: som en fil att spara, flytta eller hämta tillbaka senare – eller som en sida att skriva ut och lägga i lådan.",
+ "learn.json_button": "Ladda ner som fil (JSON)",
+ "learn.pdf_button": "Ladda ner en sida att skriva ut (PDF)",
+ "learn.import": "Hämta tillbaka"
 }

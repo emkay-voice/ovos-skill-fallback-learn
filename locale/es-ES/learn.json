@@ -16,7 +16,19 @@
   "forgotten": "Olvidado: {question}.",
   "nothing_learned": "Aún no he aprendido nada. Di: la respuesta a … es …",
   "learned_list": "He aprendido {count} respuestas, por ejemplo {some}.",
-  "and": "y"
+  "and": "y",
+  "not_nice": "Prefiero no aprender eso. Seamos amables.",
+  "not_always": "Lo he aprendido, pero no como siempre: {question} debe quedarse con la habilidad a la que pertenece.",
+  "remembered": [
+   "Lo recordaré. {fact}",
+   "Entendido. {fact}"
+  ],
+  "wrong_ask": [
+   "Perdón. ¿Cuál es la respuesta correcta a {question}?",
+   "Vaya. ¿Qué debería haber respondido a {question}?"
+  ],
+  "wrong_nothing": "No estoy seguro de qué respuesta dices. Pregunta otra vez y di eso está mal justo después.",
+  "wrong_learned": "Gracias. A partir de ahora: {question}: {answer}."
  },
  "words": {
   "always": [
@@ -37,10 +49,53 @@
   "forget": [
    "olvídalo",
    "déjalo"
+  ],
+  "protected": [
+   "para",
+   "stop",
+   "cancela",
+   "hey emkay",
+   "hey mycroft",
+   "desconéctate",
+   "conéctate",
+   "qué ha pasado",
+   "despierta"
+  ],
+  "wrong": [
+   "eso está mal",
+   "eso no es correcto",
+   "eso no es verdad",
+   "respuesta incorrecta",
+   "no eso está mal",
+   "estaba mal"
   ]
  },
  "blocks": {
   "title": "Mis respuestas",
   "description": "Las respuestas que le enseñé a mi asistente, ahora como mi propia skill."
+ },
+ "remember": {
+  "answer": "{subject} es {answer}.",
+  "swap": {
+   "nuestro": "vuestro",
+   "nuestra": "vuestra",
+   "mi": "tu",
+   "mis": "tus"
+  },
+  "ask": [
+   "qué es",
+   "quién es",
+   "dónde está",
+   "cuándo es",
+   "cuál es",
+   "cómo se llama",
+   "dime",
+   "sabes"
+  ]
+ },
+ "print": {
+  "title": "Lo que he aprendido",
+  "intro": "{count} respuestas aprendidas por el asistente, a {date}.",
+  "also_asked": "También se pregunta"
  }
 }

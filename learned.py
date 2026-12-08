@@ -24,6 +24,13 @@ Emkay Blocks:
 A question may hold slots, "hvornår har {navn} fødselsdag", and its answer
 use them, "Det ved jeg ikke, men {navn} er sød."  A deleted answer stays as
 {"id", "deleted": true, "t"}, so the deletion reaches the other devices too.
+
+Something remembered ("husk at vores tandlæge er Hansen") is kept with its
+subject as the question and "subject": true; it is found again however it is
+asked ("hvem er vores tandlæge?") by leaving out the language's question
+words. What has been learned is never thrown away, however seldom it is
+asked - that is when it matters. Only the questions nobody answered (yet)
+grow old and go.
 """
 import difflib
 import json
@@ -37,6 +44,13 @@ from pathlib import Path
 MATCH = 0.86
 #: how many unanswered questions are kept, newest first
 KEEP_UNANSWERED = 100
+#: a question nobody answered needs this many words to be kept - one word
+#: is mostly something misheard
+MIN_WORDS = 2
+#: and goes after this many days, so "let's learn" stays worth doing
+OPEN_DAYS = 30
+#: what an export is: {"emkayLearned": 1, "items": [...]}
+EXPORT_FORMAT = "emkayLearned"
 _SLOT = re.compile(r"\{(\w+)\}")
 
 
@@ -62,6 +76,16 @@ def _pattern(question):
     for i, part in enumerate(parts):
         regex += re.escape(part) if i % 2 == 0 else f"(?P<{part}>.+?)"
     return re.compile("^" + regex + "$")
+
+
+def strip_ask(said, prefixes):
+    """What was said without the question words it starts with: "hvem er
+    vores tandlæge" -> "vores tandlæge". The longest that fits is taken."""
+    said = normalize(said)
+    for prefix in sorted((normalize(p) for p in prefixes or ()), key=len, reverse=True):
+        if prefix and said.startswith(prefix + " "):
+            return said[len(prefix) + 1:]
+    return said
 
 
 def fill(answer, slots):
@@ -114,19 +138,27 @@ class Learned:
                 return item
         return None
 
-    def teach(self, question, answer, lang, always=False):
+    def teach(self, question, answer, lang, always=False, subject=False, replace=False):
         """Learn that `question` is answered with `answer`. A question it
-        already knows gets one more way of answering it. Returns the item."""
+        already knows gets one more way of answering it - or, with
+        `replace` (something remembered anew, a wrong answer put right),
+        only this one. Returns the item."""
         question, answer = " ".join(question.split()), " ".join(answer.split())
         item = self.find_item(question, lang)
         if item:
-            if answer not in item["answers"]:
+            if replace:
+                item["answers"] = [answer]
+            elif answer not in item["answers"]:
                 item["answers"].append(answer)
             item["always"] = item.get("always") or always
+            if subject:
+                item["subject"] = True
             item["t"] = self.clock()
         else:
             item = {"id": secrets.token_hex(4), "lang": lang_of(lang), "questions": [question],
                     "answers": [answer], "always": bool(always), "t": self.clock()}
+            if subject:
+                item["subject"] = True
             self.items[item["id"]] = item
         self.drop_unanswered(question, lang)
         self.save()
@@ -155,28 +187,36 @@ class Learned:
         self.save()
         return True
 
-    def match(self, utterance, lang):
+    def match(self, utterance, lang, prefixes=()):
         """The learned answer to what was said: (item, slots), or (None, {}).
         Said the same way, near enough the same way, or fitting a question
-        with slots."""
+        with slots - also without the question words it starts with
+        (`prefixes`: "what is", "hvem er" ...), so something remembered is
+        found however it is asked."""
         said = normalize(utterance)
         if not said:
             return None, {}
+        candidates = [said]
+        bare = strip_ask(said, prefixes)
+        if bare and bare != said:
+            candidates.append(bare)
         best, best_score = None, 0.0
         for item in self.answers(lang):
             for question in item["questions"]:
                 pattern = _pattern(question)
                 if pattern:
-                    m = pattern.match(said)
-                    if m:
-                        return item, {k: v.strip() for k, v in m.groupdict().items()}
+                    for text in candidates:
+                        m = pattern.match(text)
+                        if m:
+                            return item, {k: v.strip() for k, v in m.groupdict().items()}
                     continue
                 q = normalize(question)
-                if q == said:
+                if q in candidates:
                     return item, {}
-                score = difflib.SequenceMatcher(None, q, said).ratio()
-                if score > best_score:
-                    best, best_score = item, score
+                for text in candidates:
+                    score = difflib.SequenceMatcher(None, q, text).ratio()
+                    if score > best_score:
+                        best, best_score = item, score
         return (best, {}) if best_score >= MATCH else (None, {})
 
     # -- sharing with the other devices ------------------------------------------
@@ -199,10 +239,12 @@ class Learned:
     # -- what nobody could answer ---------------------------------------------------
 
     def note_unanswered(self, utterance, lang):
-        """Remember a question nobody could answer, to ask about it later."""
+        """Remember a question nobody could answer, to ask about it later -
+        not a word or two, which is mostly something misheard."""
         u = " ".join((utterance or "").split())
-        if len(u) < 3:
+        if len(normalize(u).split()) < MIN_WORDS:
             return
+        self._expire()
         key = (normalize(u), lang_of(lang))
         for entry in self.unanswered:
             if (normalize(entry["utterance"]), entry["lang"]) == key:
@@ -216,8 +258,17 @@ class Learned:
         del self.unanswered[KEEP_UNANSWERED:]
         self.save()
 
+    def _expire(self):
+        """The questions nobody answered that are older than OPEN_DAYS go."""
+        limit = self.clock() - OPEN_DAYS * 86400
+        before = len(self.unanswered)
+        self.unanswered = [e for e in self.unanswered if e.get("t", 0) >= limit]
+        return len(self.unanswered) != before
+
     def open_questions(self, lang):
         """The questions to ask about, most asked first, then newest."""
+        if self._expire():
+            self.save()
         found = [e for e in self.unanswered if e["lang"] == lang_of(lang)]
         return sorted(found, key=lambda e: (-e.get("count", 1), -e["t"]))
 
@@ -235,3 +286,44 @@ class Learned:
     def clear_unanswered(self):
         self.unanswered = []
         self.save()
+
+    # -- keeping it, and bringing it back -------------------------------------------
+
+    def export(self):
+        """Everything learned, in every language, as the JSON file the
+        control panel downloads (and imports again)."""
+        items = sorted(self.answers(), key=lambda i: (i.get("lang", ""), normalize(i["questions"][0])))
+        return {EXPORT_FORMAT: 1, "items": items}
+
+    def import_file(self, data, check=None):
+        """Bring back what an export holds (or a plain {id: item} / list of
+        items). The newest change of each answer wins, as with the other
+        devices. `check(item)` may refuse one. Returns the items taken in."""
+        if isinstance(data, dict) and EXPORT_FORMAT in data:
+            data = data.get("items") or []
+        if isinstance(data, dict):
+            data = list(data.values())
+        if not isinstance(data, list):
+            raise ValueError("not a file of learned answers")
+        taken = []
+        for raw in data:
+            if not isinstance(raw, dict) or raw.get("deleted"):
+                continue
+            questions = [" ".join(str(q).split()) for q in raw.get("questions") or [] if str(q).strip()]
+            answers = [" ".join(str(a).split()) for a in raw.get("answers") or [] if str(a).strip()]
+            if not questions or not answers:
+                continue
+            item = {"id": str(raw.get("id") or secrets.token_hex(4))[:32], "lang": lang_of(raw.get("lang")),
+                    "questions": questions, "answers": answers, "always": bool(raw.get("always")),
+                    "t": float(raw.get("t") or self.clock())}
+            if raw.get("subject"):
+                item["subject"] = True
+            if check and not check(item):
+                continue
+            mine = self.items.get(item["id"])
+            if mine is None or item["t"] > mine.get("t", 0):
+                self.items[item["id"]] = item
+                taken.append(item)
+        if taken:
+            self.save()
+        return taken

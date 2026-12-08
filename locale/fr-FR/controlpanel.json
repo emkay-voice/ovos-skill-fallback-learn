@@ -29,5 +29,10 @@
  "learn.collect_hint": "Gardé seulement sur cet appareil, pour le demander plus tard.",
  "learn.per_session": "Questions par « apprenons »",
  "learn.answer_seconds": "Temps de réflexion (secondes)",
- "learn.answer_seconds.hint": "Combien de temps il attend une réponse en silence – en écoutant sans mot d'activation – avant un gentil rappel."
+ "learn.answer_seconds.hint": "Combien de temps il attend une réponse en silence – en écoutant sans mot d'activation – avant un gentil rappel.",
+ "learn.keep": "Garder ce qu'il sait",
+ "learn.keep_text": "Tout ce qu'il a appris, à garder : en fichier à enregistrer, déplacer ou remettre plus tard – ou en page à imprimer et ranger dans le tiroir.",
+ "learn.json_button": "Télécharger en fichier (JSON)",
+ "learn.pdf_button": "Télécharger une page à imprimer (PDF)",
+ "learn.import": "Le remettre"
 }

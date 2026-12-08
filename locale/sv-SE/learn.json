@@ -16,7 +16,19 @@
   "forgotten": "Glömt: {question}.",
   "nothing_learned": "Jag har inte lärt mig något än. Säg: svaret på … är …",
   "learned_list": "Jag har lärt mig {count} svar – till exempel {some}.",
-  "and": "och"
+  "and": "och",
+  "not_nice": "Det vill jag helst inte lära mig. Låt oss hålla en trevlig ton.",
+  "not_always": "Jag har lärt mig det – men inte som alltid: {question} måste stanna hos färdigheten den hör till.",
+  "remembered": [
+   "Det kommer jag ihåg. {fact}",
+   "Uppfattat. {fact}"
+  ],
+  "wrong_ask": [
+   "Förlåt. Vad är det rätta svaret på {question}?",
+   "Hoppsan. Vad borde jag ha svarat på {question}?"
+  ],
+  "wrong_nothing": "Jag vet inte riktigt vilket svar du menar. Fråga igen, och säg det är fel direkt efteråt.",
+  "wrong_learned": "Tack – från och med nu: {question}: {answer}."
  },
  "words": {
   "always": [
@@ -38,10 +50,56 @@
   "forget": [
    "glöm det",
    "strunta i det"
+  ],
+  "protected": [
+   "stopp",
+   "sluta",
+   "avbryt",
+   "hey emkay",
+   "hej emkay",
+   "hey mycroft",
+   "gå offline",
+   "gå online",
+   "vad hände",
+   "vakna"
+  ],
+  "wrong": [
+   "det är fel",
+   "det stämmer inte",
+   "det är inte rätt",
+   "fel svar",
+   "nej det är fel",
+   "det var fel"
   ]
  },
  "blocks": {
   "title": "Mina svar",
   "description": "Svaren jag lärt min assistent – nu som min egen skill."
+ },
+ "remember": {
+  "answer": "{subject} är {answer}.",
+  "swap": {
+   "vår": "er",
+   "vårt": "ert",
+   "våra": "era",
+   "min": "din",
+   "mitt": "ditt",
+   "mina": "dina"
+  },
+  "ask": [
+   "vad är",
+   "vem är",
+   "var är",
+   "när är",
+   "vilken är",
+   "vad heter",
+   "säg mig",
+   "vet du"
+  ]
+ },
+ "print": {
+  "title": "Det här har jag lärt mig",
+  "intro": "{count} svar som assistenten har lärt sig, per {date}.",
+  "also_asked": "Frågas också"
  }
 }

@@ -29,5 +29,10 @@
  "learn.collect_hint": "Alleen op dit apparaat bewaard, om later naar te vragen.",
  "learn.per_session": "Vragen per „laten we leren”",
  "learn.answer_seconds": "Bedenktijd (seconden)",
- "learn.answer_seconds.hint": "Hoe lang er stil op een antwoord wordt gewacht – luisterend zonder activeringswoord – voor een vriendelijke herinnering."
+ "learn.answer_seconds.hint": "Hoe lang er stil op een antwoord wordt gewacht – luisterend zonder activeringswoord – voor een vriendelijke herinnering.",
+ "learn.keep": "Bewaar wat het weet",
+ "learn.keep_text": "Alles wat het heeft geleerd, om te bewaren: als bestand om op te slaan, te verhuizen of later terug te zetten – of als pagina om te printen en in de la te leggen.",
+ "learn.json_button": "Download als bestand (JSON)",
+ "learn.pdf_button": "Download een pagina om te printen (PDF)",
+ "learn.import": "Terugzetten"
 }

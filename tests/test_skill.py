@@ -85,20 +85,130 @@ def test_what_the_other_devices_learned(skill):
     other = {"id": "abc", "lang": "en", "questions": ["who made you"], "answers": ["Andreas did."], "t": 5e9}
     skill.bus.on("ovos.sync.get", lambda m: skill.bus.emit(m.response({"values": {"abc": other}})))
     skill.learned.teach("good night", "Sleep well.", "en")
-    skill._sync_in()
+    skill._ask_sync()
     assert skill.learned.match("who made you", "en")[0]["answers"] == ["Andreas did."]
     # what this device knew goes to the others
     assert any(m.data["key"] != "abc" for m in sent(skill, "ovos.sync.set"))
 
 
-def test_sync_changed_reloads(skill):
+def test_sync_answers_for_other_skills_are_left_alone(skill):
+    other = {"id": "abc", "lang": "en", "questions": ["who made you"], "answers": ["Andreas did."], "t": 5e9}
+    skill.bus.emit(Message("ovos.sync.get.response", {"values": {"abc": other}}, {"fallback_learn_sync": "someone.else"}))
+    assert skill.learned.answers() == []
+
+
+def test_sync_changed_asks_again_without_waiting(skill):
     asked = []
     skill.bus.on("ovos.sync.get", lambda m: asked.append(m))
     skill.handle_sync_changed(Message("ovos.sync.changed", {"ns": ["someone.else"]}))
     skill.handle_sync_changed(Message("ovos.sync.changed", {"ns": [skill.skill_id]}))
-    import time
-    time.sleep(0.2)
     assert len(asked) == 1
+
+
+def test_no_threads():
+    import ovos_skill_fallback_learn as package
+    from pathlib import Path
+    code = Path(package.__file__).read_text()
+    assert "Thread(" not in code and "wait_for_response" not in code
+
+
+def test_can_answer(skill):
+    msg = Message("ovos.skills.fallback.ping", {"utterances": ["what's the cat called"], "lang": "en-US"})
+    skill.settings["collect"] = False
+    assert skill.can_answer(msg) is False
+    skill.learned.teach("what's the cat called", "Whiskers.", "en-US")
+    assert skill.can_answer(msg) is True
+    skill.settings["collect"] = True
+    assert skill.can_answer(Message("x", {"utterances": ["something else entirely"], "lang": "en-US"})) is True
+
+
+def test_remember_a_fact(skill):
+    skill.handle_remember(say("remember that our dentist is Dr Hansen", subject="our dentist", answer="Dr Hansen"))
+    assert skill.said[-1] == "I'll remember that. Your dentist is Dr Hansen."
+    item = skill.learned.answers("en")[0]
+    assert item["always"] is True and item["subject"] is True and item["questions"] == ["our dentist"]
+    reg = sent(skill, "padatious:register_intent")[-1]
+    assert "who is our dentist" in reg.data["samples"] and "our dentist" in reg.data["samples"]
+    # found however it is asked, also in the fallback
+    assert skill.handle_fallback(say("Who is our dentist?")) is True
+    assert skill.said[-1] == "Your dentist is Dr Hansen."
+    # remembered anew: the new answer in place of the old
+    skill.handle_remember(say("remember that our dentist is Dr Berg", subject="our dentist", answer="Dr Berg"))
+    assert skill.learned.answers("en")[0]["answers"] == ["Your dentist is Dr Berg."]
+
+
+def test_remember_needs_both(skill):
+    skill.handle_remember(say("remember that is", subject="", answer=""))
+    assert skill.said[-1].startswith("I didn't catch both")
+
+
+def test_learned_answers_never_grow_old(skill):
+    item = skill.learned.teach("what's the insurance number", "It's 1234.", "en")
+    item["t"] = 0.0          # taught long, long ago
+    skill.learned.note_unanswered("something nobody knew", "en")
+    assert skill.learned.match("what's the insurance number", "en")[0]["answers"] == ["It's 1234."]
+
+
+def test_always_never_takes_stop(skill):
+    skill.handle_teach(say("always: when I say stop you say no", question="always: stop", answer="no"))
+    item = skill.learned.answers("en")[0]
+    assert item["always"] is False and "has to stay with the skill" in skill.said[-1]
+    assert not [m for m in sent(skill, "padatious:register_intent") if ":learned." in m.data["name"]]
+    new = _ask(skill, "teach", {"question": "hey emkay", "answer": "yes?", "always": True})
+    assert skill.learned.items[new["id"]]["always"] is False
+
+
+def test_nothing_rude_is_learned(skill, monkeypatch):
+    from ovos_skill_fallback_learn import manners
+    monkeypatch.setattr(manners, "is_rude", lambda text, lang: "poop" in text.lower())
+    skill.handle_teach(say("the answer to what's the cat called is poop", question="what's the cat called", answer="poop"))
+    assert skill.said[-1] == "I'd rather not learn that one. Let's keep it friendly."
+    assert skill.learned.answers() == []
+    assert _ask(skill, "teach", {"question": "x y", "answer": "poop"})["error"].startswith("I'd rather not")
+    good = _ask(skill, "teach", {"question": "what's the cat called", "answer": "Whiskers"})
+    assert _ask(skill, "edit", {"id": good["id"], "answers": "Poop"}).get("error")
+    assert skill.learned.items[good["id"]]["answers"] == ["Whiskers"]
+
+
+def _heard_and_answered(skill, utterance, by="ovos-skill-wikipedia.openvoiceos"):
+    skill.bus.emit(Message("recognizer_loop:utterance", {"utterances": [utterance], "lang": "en-US"}))
+    skill.bus.emit(Message("speak", {"utterance": "Something not quite right."}, {"skill_id": by}))
+    skill.bus.emit(Message("recognizer_loop:utterance", {"utterances": ["that's wrong"], "lang": "en-US"}))
+
+
+def test_thats_wrong_learns_the_right_answer(skill):
+    _heard_and_answered(skill, "who is our dentist")
+    skill.replies = ["Dr Hansen on the corner"]
+    skill.handle_wrong(say("that's wrong"))
+    assert "What's the right answer to who is our dentist?" in skill.said[0]
+    item = skill.learned.match("who is our dentist", "en")[0]
+    assert item["answers"] == ["Dr Hansen on the corner"] and item["always"] is True
+    assert skill.said[-1] == "Thanks - from now on, who is our dentist: Dr Hansen on the corner."
+
+
+def test_thats_wrong_corrects_a_learned_answer(skill):
+    skill.learned.teach("what's the cat called", "Whiskers.", "en-US")
+    skill.handle_fallback(say("what's the cat called"))
+    skill.replies = ["Mittens"]
+    skill.handle_wrong(say("that's wrong"))
+    assert skill.learned.match("what's the cat called", "en")[0]["answers"] == ["Mittens"]
+    assert len(skill.learned.answers()) == 1
+
+
+def test_thats_wrong_with_nothing_to_put_right(skill):
+    skill.handle_wrong(say("that's wrong"))
+    assert skill.said[-1].startswith("I'm not sure which answer you mean")
+    skill.said.clear()
+    _heard_and_answered(skill, "who is our dentist")
+    skill._last["t"] -= 1000
+    skill.handle_wrong(say("that's wrong"))
+    assert skill.said[-1].startswith("I'm not sure which answer you mean")
+
+
+def test_thats_wrong_ignores_its_own_lines(skill):
+    skill.bus.emit(Message("recognizer_loop:utterance", {"utterances": ["let's learn"], "lang": "en-US"}))
+    skill.bus.emit(Message("speak", {"utterance": "There's nothing"}, {"skill_id": skill.skill_id}))
+    assert skill._last is None
 
 
 def _ask(skill, name, data=None):
@@ -140,3 +250,32 @@ def test_blocks_project(skill):
     chain = first["inputs"]["SENTENCES"]["block"]
     assert json.loads(chain["data"]) == {"en-US": "good night"}
     assert json.loads(chain["next"]["block"]["data"]) == {"en-US": "night night"}
+
+
+def test_keep_it_as_a_file_and_bring_it_back(skill):
+    skill.learned.teach("what's the cat called", "Whiskers.", "en-US")
+    skill.learned.teach("hvad hedder katten", "Mis.", "da-DK")
+    answer = _ask(skill, "export_json")
+    assert answer["count"] == 2
+    data = json.loads(base64.b64decode(answer["data"]))
+    assert data["emkayLearned"] == 1 and len(data["items"]) == 2
+    skill.learned.items.clear()
+    raw = base64.b64decode(answer["data"])
+    half = len(raw) // 2
+    first = _ask(skill, "import", {"upload": "u1", "part": 0, "parts": 2, "data": base64.b64encode(raw[:half]).decode()})
+    assert first == {"part": 0} and skill.learned.answers() == []
+    done = _ask(skill, "import", {"upload": "u1", "part": 1, "parts": 2, "data": base64.b64encode(raw[half:]).decode()})
+    assert done == {"imported": 2}
+    assert skill.learned.match("hvad hedder katten", "da")[0]["answers"] == ["Mis."]
+    assert sent(skill, "ovos.sync.set")
+    bad = _ask(skill, "import", {"upload": "u2", "part": 0, "parts": 1, "data": base64.b64encode(b"nope").decode()})
+    assert bad.get("error")
+
+
+def test_a_page_to_print(skill):
+    skill.learned.teach("what's the cat called", "Whiskers.", "en-US")
+    skill.learned.teach("who is our dentist", "Dr Hansen, Strandvejen 12 (by the æble tree).", "en-US")
+    answer = _ask(skill, "export_pdf")
+    pdf = base64.b64decode(answer["data"])
+    assert answer["count"] == 2 and pdf.startswith(b"%PDF-1.4") and pdf.rstrip().endswith(b"%%EOF")
+    assert b"What I have learned" in pdf and b"Dr Hansen, Strandvejen 12 \\(by the \xe6ble tree\\)." in pdf

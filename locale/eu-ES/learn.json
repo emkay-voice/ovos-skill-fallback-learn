@@ -16,7 +16,19 @@
   "forgotten": "Ahaztuta: {question}.",
   "nothing_learned": "Oraindik ez dut ezer ikasi. Esan: … galderaren erantzuna … da",
   "learned_list": "{count} erantzun ikasi ditut, adibidez {some}.",
-  "and": "eta"
+  "and": "eta",
+  "not_nice": "Nahiago dut hori ez ikasi. Izan gaitezen atseginak.",
+  "not_always": "Ikasi dut, baina ez beti bezala: {question} dagokion trebetasunarekin geratu behar da.",
+  "remembered": [
+   "Gogoratuko dut. {fact}",
+   "Ulertuta. {fact}"
+  ],
+  "wrong_ask": [
+   "Barkatu. Zein da {question} galderaren erantzun zuzena?",
+   "Ai. Zer erantzun behar nuen {question} galderari?"
+  ],
+  "wrong_nothing": "Ez dakit ziur zein erantzunaz ari zaren. Galdetu berriro eta esan hori gaizki dago berehala.",
+  "wrong_learned": "Eskerrik asko. Hemendik aurrera: {question}: {answer}."
  },
  "words": {
   "always": [
@@ -36,10 +48,51 @@
   "forget": [
    "ahaztu",
    "utzi"
+  ],
+  "protected": [
+   "gelditu",
+   "stop",
+   "utzi",
+   "hey emkay",
+   "hey mycroft",
+   "deskonektatu",
+   "konektatu",
+   "zer gertatu da",
+   "esnatu"
+  ],
+  "wrong": [
+   "hori gaizki dago",
+   "hori ez da zuzena",
+   "hori ez da egia",
+   "erantzun okerra",
+   "ez hori gaizki dago",
+   "gaizki zegoen"
   ]
  },
  "blocks": {
   "title": "Nire erantzunak",
   "description": "Nire laguntzaileari irakatsitako erantzunak, orain nire skill gisa."
+ },
+ "remember": {
+  "answer": "{subject} {answer} da.",
+  "swap": {
+   "gure": "zuen",
+   "nire": "zure"
+  },
+  "ask": [
+   "zer da",
+   "nor da",
+   "non dago",
+   "noiz da",
+   "zein da",
+   "nola du izena",
+   "esadazu",
+   "ba al dakizu"
+  ]
+ },
+ "print": {
+  "title": "Ikasi dudana",
+  "intro": "Laguntzaileak ikasitako {count} erantzun, {date} egunean.",
+  "also_asked": "Honela ere galdetzen da"
  }
 }

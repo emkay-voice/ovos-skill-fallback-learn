@@ -29,5 +29,10 @@
  "learn.collect_hint": "Nur auf diesem Gerät gespeichert, um später danach zu fragen.",
  "learn.per_session": "Fragen pro „lass uns lernen“",
  "learn.answer_seconds": "Bedenkzeit (Sekunden)",
- "learn.answer_seconds.hint": "Wie lange still auf eine Antwort gewartet wird – ohne Aktivierungswort zugehört – vor einer freundlichen Erinnerung."
+ "learn.answer_seconds.hint": "Wie lange still auf eine Antwort gewartet wird – ohne Aktivierungswort zugehört – vor einer freundlichen Erinnerung.",
+ "learn.keep": "Aufbewahren, was er weiß",
+ "learn.keep_text": "Alles, was er gelernt hat, zum Aufbewahren: als Datei zum Speichern, Umziehen oder späteren Zurückholen – oder als Seite zum Ausdrucken für die Schublade.",
+ "learn.json_button": "Als Datei herunterladen (JSON)",
+ "learn.pdf_button": "Seite zum Drucken herunterladen (PDF)",
+ "learn.import": "Zurückholen"
 }

@@ -16,7 +16,19 @@
   "forgotten": "Glemt: {question}.",
   "nothing_learned": "Jeg har ikke lært noget endnu. Sig: svaret på … er …",
   "learned_list": "Jeg har lært {count} svar – for eksempel {some}.",
-  "and": "og"
+  "and": "og",
+  "not_nice": "Det vil jeg helst ikke lære. Lad os holde en pæn tone.",
+  "not_always": "Jeg har lært det – men ikke som altid: {question} skal blive hos den skill, den hører til.",
+  "remembered": [
+   "Det husker jeg. {fact}",
+   "Forstået. {fact}"
+  ],
+  "wrong_ask": [
+   "Undskyld. Hvad er det rigtige svar på {question}?",
+   "Ups. Hvad skulle jeg have svaret på {question}?"
+  ],
+  "wrong_nothing": "Jeg ved ikke helt, hvilket svar du mener. Spørg igen, og sig det er forkert lige bagefter.",
+  "wrong_learned": "Tak – fremover: {question}: {answer}."
  },
  "words": {
   "always": [
@@ -40,10 +52,60 @@
    "glem det",
    "ligegyldigt",
    "drop det"
+  ],
+  "protected": [
+   "stop",
+   "stands",
+   "annuller",
+   "hey emkay",
+   "hej emkay",
+   "hey mycroft",
+   "gå offline",
+   "gå online",
+   "hvad skete der",
+   "hvad skete der lige",
+   "vågn op"
+  ],
+  "wrong": [
+   "det er forkert",
+   "det er ikke rigtigt",
+   "det passer ikke",
+   "forkert svar",
+   "nej det er forkert",
+   "det var forkert",
+   "det er ikke rigtig"
   ]
  },
  "blocks": {
   "title": "Mine svar",
   "description": "De svar jeg har lært min assistent – nu som min egen skill."
+ },
+ "remember": {
+  "answer": "{subject} er {answer}.",
+  "swap": {
+   "vores": "jeres",
+   "min": "din",
+   "mit": "dit",
+   "mine": "dine",
+   "jeres": "vores"
+  },
+  "ask": [
+   "hvad er",
+   "hvem er",
+   "hvor er",
+   "hvornår er",
+   "hvilken er",
+   "hvad hedder",
+   "hvem var",
+   "hvad var",
+   "hvor ligger",
+   "sig mig",
+   "ved du"
+  ]
+ },
+ "print": {
+  "title": "Det har jeg lært",
+  "intro": "{count} svar lært af assistenten, pr. {date}.",
+  "also_asked": "Spørges også"
  }
 }
