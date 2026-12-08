@@ -15,11 +15,14 @@ may not be writable), in every language, shared through My Emkay, and they open 
 "when I say good night, you say sleep well"
 "if someone asks where are the spare keys, the answer is in the blue bowl"
 "always: when I say hello, you say hi there"       "always" - see below
+"remember that our dentist is Dr Hansen"           then "who is our dentist?"
+"that's wrong"                                     right after an answer - see below
 "let's learn"                                      it asks about what it couldn't answer
 "what have you learned?"
 "forget the answer to what's the cat called"
 
 "svaret på hvad hedder katten er Mis", "når jeg siger godnat, så siger du sov godt",
+"husk at vores tandlæge er Hansen", "det er forkert",
 "lad os lære", "hvad har du lært?", "glem svaret på hvad hedder katten"      (Danish)
 ```
 
@@ -32,13 +35,41 @@ only fills the holes: it never takes a question from a skill that can answer it.
 you teach it (or tick *Always* in the control panel), and the question becomes this skill's own intent
 – then it wins, also over other skills.
 
+"Always" never takes the things that must always work: *stop*, the wake word, going offline or online,
+*"what happened?"* (the list is in each language's `learn.json`, `words.protected`). Taught with
+"always", such a question is still learned - as an ordinary answer.
+
 What is said is matched the same way it was taught, near enough the same way, or with slots: teach
 *"when is {name}'s birthday"* in the control panel, and *"{name}"* in the answer is filled in.
 
+## Remember this
+
+*"Remember that our dentist is Dr Hansen"*, *"husk at nummeret til forsikringen er 1234 5678"*: a fact,
+said back from the assistant's side (*"Your dentist is Dr Hansen."*) and found again however it is
+asked - *"who is our dentist?"*, *"hvem er vores tandlæge?"* - by leaving out the language's question
+words. Something remembered is always this skill's: nothing else knows it, and a search must not get
+there first. Remember it again, and the new answer takes the old one's place.
+
+What has been learned is never thrown away, however seldom it is asked - once a year is exactly when
+the dentist's name matters.
+
+## That's wrong
+
+Say *"that's wrong"* right after an answer (within two minutes), and it asks: *"What's the right
+answer to who is our dentist?"* - and from then on that is the answer, always. A learned answer that
+was wrong gets the new one in its place.
+
+## Good manners
+
+Anybody in the room can teach it - also a child teaching it something rude, which it would then say to
+everybody. Nothing with swearing or slurs is learned (by voice, in the control panel, or from a file):
+the word lists are [ovos-good-manners-pipeline-plugin](https://github.com/OpenVoiceOS/ovos-good-manners-pipeline-plugin)'s,
+in the language taught and always in English too. Without that plugin installed, nothing is checked.
+
 ## Let's learn
 
-Every question nobody could answer is remembered (on this device only, the last 100; switch it off in
-the control panel). *"Let's learn"* goes through them – the ones asked most first – and asks: *"Earlier
+Every question nobody could answer is remembered (on this device only, the last 100, for 30 days; not a
+single word, which is mostly something misheard; switch it off in the control panel). *"Let's learn"* goes through them – the ones asked most first – and asks: *"Earlier
 someone asked: when does the bin lorry come. What should I answer?"* Answer it, say *"skip"*, *"forget
 it"*, or *"stop"*.
 
@@ -63,6 +94,9 @@ picture or a sound – and you have made a skill of your own.
 In the control panel (*Teach me*, under Everyday): teach an answer by typing, change or forget what it
 has learned, answer what nobody could answer, download for Emkay Blocks, and:
 
+- **Keep what it knows** – download everything it has learned as a file (JSON) to save, move or bring
+  back later, or as a page to print (PDF) and put in the drawer. **Bring it back** uploads such a file
+  again (the newest version of each answer wins).
 - **Remember what nobody could answer** – on by default.
 - **Questions per "let's learn"** – 5.
 
@@ -75,7 +109,12 @@ still there?".
 On the bus (each answered as `<type>.response`), all under `ovos.fallback_learn.`: `answers`,
 `questions`, `teach` `{question, answer, always}`, `answer` `{id, answer}` (an unanswered question),
 `edit` `{id, questions?, answers?, always?}` (several separated by " · "), `forget` `{id}`, `skip`
-`{id}`, `clear`, `export` → `{data: base64 project file, count}`.
+`{id}`, `clear`, `export` → `{data: base64 project file, count}`, `export_json` and `export_pdf` →
+`{data: base64, count}`, `import` (the control panel's upload, in parts).
+
+It starts no threads and never waits for the bus (Emkay runs in a browser, where neither works): My
+Emkay's answer comes as a message. It listens to `recognizer_loop:utterance` and `speak` only to know
+which answer *"that's wrong"* is about.
 
 The data is in the skill's data folder: `learned.json` and `unanswered.json`.
 

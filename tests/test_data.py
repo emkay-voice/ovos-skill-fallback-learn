@@ -5,7 +5,7 @@ import pytest
 
 from conftest import LANGS, ROOT, load
 
-INTENTS = ("teach", "learn", "forget", "list")
+INTENTS = ("teach", "learn", "forget", "list", "remember", "wrong")
 
 
 def _fields(text):
@@ -23,6 +23,11 @@ def test_every_language_has_every_text(lang):
             assert fields == _fields(text)[0], (lang, key)
     assert set(texts["words"]) == set(english["words"]) and all(texts["words"].values())
     assert texts["blocks"]["title"] and texts["blocks"]["description"]
+    remember = texts["remember"]
+    assert set(re.findall(r"\{\w+\}", remember["answer"])) == {"{subject}", "{answer}"}
+    assert remember["ask"] and isinstance(remember["swap"], dict)
+    assert set(texts["print"]) == {"title", "intro", "also_asked"}
+    assert set(re.findall(r"\{\w+\}", texts["print"]["intro"])) == {"{count}", "{date}"}
 
 
 @pytest.mark.parametrize("lang", LANGS)
@@ -32,7 +37,8 @@ def test_intents(lang):
         assert len(lines) >= 3, (lang, name)
         for line in lines:
             assert line.count("(") == line.count(")") and "(|" not in line and "|)" not in line
-        slots = {"teach": {"question", "answer"}, "forget": {"question"}}.get(name, set())
+        slots = {"teach": {"question", "answer"}, "forget": {"question"},
+                 "remember": {"subject", "answer"}}.get(name, set())
         for line in lines:
             assert set(re.findall(r"\{(\w+)\}", line)) == slots, (lang, line)
 

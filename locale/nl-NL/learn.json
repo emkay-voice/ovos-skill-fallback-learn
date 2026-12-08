@@ -16,7 +16,19 @@
   "forgotten": "Vergeten: {question}.",
   "nothing_learned": "Ik heb nog niets geleerd. Zeg: het antwoord op … is …",
   "learned_list": "Ik heb {count} antwoorden geleerd – bijvoorbeeld {some}.",
-  "and": "en"
+  "and": "en",
+  "not_nice": "Dat leer ik liever niet. Laten we het vriendelijk houden.",
+  "not_always": "Ik heb het geleerd – maar niet als altijd: {question} moet bij de skill blijven waar het bij hoort.",
+  "remembered": [
+   "Dat onthoud ik. {fact}",
+   "Begrepen. {fact}"
+  ],
+  "wrong_ask": [
+   "Sorry. Wat is het goede antwoord op {question}?",
+   "Oeps. Wat had ik moeten zeggen op {question}?"
+  ],
+  "wrong_nothing": "Ik weet niet zeker welk antwoord je bedoelt. Vraag het nog eens en zeg meteen daarna dat is fout.",
+  "wrong_learned": "Bedankt – vanaf nu: {question}: {answer}."
  },
  "words": {
   "always": [
@@ -38,10 +50,51 @@
   "forget": [
    "laat maar",
    "vergeet het"
+  ],
+  "protected": [
+   "stop",
+   "annuleer",
+   "hey emkay",
+   "hey mycroft",
+   "ga offline",
+   "ga online",
+   "wat is er gebeurd",
+   "word wakker"
+  ],
+  "wrong": [
+   "dat is fout",
+   "dat klopt niet",
+   "dat is niet goed",
+   "fout antwoord",
+   "nee dat is fout",
+   "dat was fout"
   ]
  },
  "blocks": {
   "title": "Mijn antwoorden",
   "description": "De antwoorden die ik mijn assistent heb geleerd – nu als eigen skill."
+ },
+ "remember": {
+  "answer": "{subject} is {answer}.",
+  "swap": {
+   "onze": "jullie",
+   "ons": "jullie",
+   "mijn": "jouw"
+  },
+  "ask": [
+   "wat is",
+   "wie is",
+   "waar is",
+   "wanneer is",
+   "welke is",
+   "hoe heet",
+   "vertel me",
+   "weet je"
+  ]
+ },
+ "print": {
+  "title": "Dit heb ik geleerd",
+  "intro": "{count} antwoorden die de assistent heeft geleerd, op {date}.",
+  "also_asked": "Ook gevraagd als"
  }
 }

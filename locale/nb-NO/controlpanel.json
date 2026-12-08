@@ -29,5 +29,10 @@
  "learn.collect_hint": "Lagres bare på denne enheten, for å spørre om senere.",
  "learn.per_session": "Spørsmål per «la oss lære»",
  "learn.answer_seconds": "Betenkningstid (sekunder)",
- "learn.answer_seconds.hint": "Hvor lenge det ventes stille på et svar – og lyttes uten vekkeord – før en vennlig påminnelse."
+ "learn.answer_seconds.hint": "Hvor lenge det ventes stille på et svar – og lyttes uten vekkeord – før en vennlig påminnelse.",
+ "learn.keep": "Ta vare på det den vet",
+ "learn.keep_text": "Alt den har lært, til å ta vare på: som en fil du kan lagre, flytte eller hente tilbake senere – eller som en side å skrive ut og legge i skuffen.",
+ "learn.json_button": "Last ned som fil (JSON)",
+ "learn.pdf_button": "Last ned en side for utskrift (PDF)",
+ "learn.import": "Hent det tilbake"
 }

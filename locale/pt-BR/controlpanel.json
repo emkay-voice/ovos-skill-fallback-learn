@@ -29,5 +29,10 @@
  "learn.collect_hint": "Guardado só neste dispositivo, para perguntar depois.",
  "learn.per_session": "Perguntas por “vamos aprender”",
  "learn.answer_seconds": "Tempo para pensar (segundos)",
- "learn.answer_seconds.hint": "Quanto tempo espera em silêncio por uma resposta – ouvindo sem palavra de ativação – antes de um lembrete gentil."
+ "learn.answer_seconds.hint": "Quanto tempo espera em silêncio por uma resposta – ouvindo sem palavra de ativação – antes de um lembrete gentil.",
+ "learn.keep": "Guardar o que ele sabe",
+ "learn.keep_text": "Tudo o que ele aprendeu, para guardar: como arquivo para salvar, mover ou restaurar depois, ou como página para imprimir e guardar na gaveta.",
+ "learn.json_button": "Baixar como arquivo (JSON)",
+ "learn.pdf_button": "Baixar uma página para imprimir (PDF)",
+ "learn.import": "Restaurar"
 }

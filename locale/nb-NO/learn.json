@@ -16,7 +16,19 @@
   "forgotten": "Glemt: {question}.",
   "nothing_learned": "Jeg har ikke lært noe ennå. Si: svaret på … er …",
   "learned_list": "Jeg har lært {count} svar – for eksempel {some}.",
-  "and": "og"
+  "and": "og",
+  "not_nice": "Det vil jeg helst ikke lære. La oss holde en hyggelig tone.",
+  "not_always": "Jeg har lært det – men ikke som alltid: {question} må bli hos ferdigheten den hører til.",
+  "remembered": [
+   "Det husker jeg. {fact}",
+   "Skjønner. {fact}"
+  ],
+  "wrong_ask": [
+   "Unnskyld. Hva er det riktige svaret på {question}?",
+   "Oi. Hva skulle jeg ha svart på {question}?"
+  ],
+  "wrong_nothing": "Jeg er ikke sikker på hvilket svar du mener. Spør igjen, og si det er feil rett etterpå.",
+  "wrong_learned": "Takk – fra nå av: {question}: {answer}."
  },
  "words": {
   "always": [
@@ -38,10 +50,55 @@
   "forget": [
    "glem det",
    "drit i det"
+  ],
+  "protected": [
+   "stopp",
+   "avbryt",
+   "hey emkay",
+   "hei emkay",
+   "hey mycroft",
+   "gå offline",
+   "gå online",
+   "hva skjedde",
+   "våkn opp"
+  ],
+  "wrong": [
+   "det er feil",
+   "det er ikke riktig",
+   "det stemmer ikke",
+   "feil svar",
+   "nei det er feil",
+   "det var feil"
   ]
  },
  "blocks": {
   "title": "Mine svar",
   "description": "Svarene jeg har lært assistenten min – nå som min egen skill."
+ },
+ "remember": {
+  "answer": "{subject} er {answer}.",
+  "swap": {
+   "vår": "deres",
+   "vårt": "deres",
+   "våre": "deres",
+   "min": "din",
+   "mitt": "ditt",
+   "mine": "dine"
+  },
+  "ask": [
+   "hva er",
+   "hvem er",
+   "hvor er",
+   "når er",
+   "hvilken er",
+   "hva heter",
+   "si meg",
+   "vet du"
+  ]
+ },
+ "print": {
+  "title": "Dette har jeg lært",
+  "intro": "{count} svar lært av assistenten, per {date}.",
+  "also_asked": "Spørres også"
  }
 }

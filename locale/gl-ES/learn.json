@@ -16,7 +16,19 @@
   "forgotten": "Esquecido: {question}.",
   "nothing_learned": "Aínda non aprendín nada. Di: a resposta a … é …",
   "learned_list": "Aprendín {count} respostas, por exemplo {some}.",
-  "and": "e"
+  "and": "e",
+  "not_nice": "Prefiro non aprender iso. Sexamos amables.",
+  "not_always": "Aprendino, pero non como sempre: {question} ten que quedar coa habilidade á que pertence.",
+  "remembered": [
+   "Lembrareino. {fact}",
+   "Entendido. {fact}"
+  ],
+  "wrong_ask": [
+   "Perdón. Cal é a resposta correcta a {question}?",
+   "Vaia. Que debería ter respondido a {question}?"
+  ],
+  "wrong_nothing": "Non estou seguro de que resposta dis. Pregunta outra vez e di iso está mal xusto despois.",
+  "wrong_learned": "Grazas. De agora en diante: {question}: {answer}."
  },
  "words": {
   "always": [
@@ -37,10 +49,53 @@
   "forget": [
    "esquéceo",
    "déixao"
+  ],
+  "protected": [
+   "para",
+   "stop",
+   "cancela",
+   "hey emkay",
+   "hey mycroft",
+   "desconéctate",
+   "conéctate",
+   "que pasou",
+   "esperta"
+  ],
+  "wrong": [
+   "iso está mal",
+   "iso non é correcto",
+   "iso non é verdade",
+   "resposta incorrecta",
+   "non iso está mal",
+   "estaba mal"
   ]
  },
  "blocks": {
   "title": "As miñas respostas",
   "description": "As respostas que lle ensinei ao meu asistente, agora como skill propia."
+ },
+ "remember": {
+  "answer": "{subject} é {answer}.",
+  "swap": {
+   "noso": "voso",
+   "nosa": "vosa",
+   "meu": "teu",
+   "miña": "túa"
+  },
+  "ask": [
+   "que é",
+   "quen é",
+   "onde está",
+   "cando é",
+   "cal é",
+   "como se chama",
+   "dime",
+   "sabes"
+  ]
+ },
+ "print": {
+  "title": "O que aprendín",
+  "intro": "{count} respostas aprendidas polo asistente, a {date}.",
+  "also_asked": "Tamén se pregunta"
  }
 }

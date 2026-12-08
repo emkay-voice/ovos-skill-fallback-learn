@@ -16,7 +16,19 @@
   "forgotten": "Vergessen: {question}.",
   "nothing_learned": "Ich habe noch nichts gelernt. Sag: die Antwort auf … ist …",
   "learned_list": "Ich habe {count} Antworten gelernt – zum Beispiel {some}.",
-  "and": "und"
+  "and": "und",
+  "not_nice": "Das lerne ich lieber nicht. Bleiben wir freundlich.",
+  "not_always": "Ich habe es gelernt – aber nicht als immer: {question} muss bei dem Skill bleiben, zu dem es gehört.",
+  "remembered": [
+   "Das merke ich mir. {fact}",
+   "Verstanden. {fact}"
+  ],
+  "wrong_ask": [
+   "Entschuldigung. Was ist die richtige Antwort auf {question}?",
+   "Hoppla. Was hätte ich auf {question} sagen sollen?"
+  ],
+  "wrong_nothing": "Ich weiß nicht genau, welche Antwort du meinst. Frag noch einmal und sag gleich danach, das ist falsch.",
+  "wrong_learned": "Danke – ab jetzt: {question}: {answer}."
  },
  "words": {
   "always": [
@@ -40,10 +52,54 @@
    "vergiss es",
    "egal",
    "lass es"
+  ],
+  "protected": [
+   "stopp",
+   "stop",
+   "abbrechen",
+   "hey emkay",
+   "hey mycroft",
+   "geh offline",
+   "geh online",
+   "was ist passiert",
+   "wach auf"
+  ],
+  "wrong": [
+   "das ist falsch",
+   "das stimmt nicht",
+   "das ist nicht richtig",
+   "falsche antwort",
+   "nein das ist falsch",
+   "das war falsch"
   ]
  },
  "blocks": {
   "title": "Meine Antworten",
   "description": "Die Antworten, die ich meinem Assistenten beigebracht habe – jetzt als eigener Skill."
+ },
+ "remember": {
+  "answer": "{subject} ist {answer}.",
+  "swap": {
+   "unser": "euer",
+   "unsere": "eure",
+   "mein": "dein",
+   "meine": "deine"
+  },
+  "ask": [
+   "was ist",
+   "wer ist",
+   "wo ist",
+   "wann ist",
+   "welcher ist",
+   "welche ist",
+   "wie heißt",
+   "sag mir",
+   "weißt du"
+  ]
+ },
+ "print": {
+  "title": "Das habe ich gelernt",
+  "intro": "{count} Antworten, die der Assistent gelernt hat, Stand {date}.",
+  "also_asked": "Auch gefragt als"
  }
 }
