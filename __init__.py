@@ -56,6 +56,9 @@ ALWAYS = "learned."
 WRONG_WINDOW = 120
 #: an answer counts as the answer to what was said this soon after (seconds)
 ANSWER_WINDOW = 30
+#: the skill that says "I don't understand" (ovos-skill-fallback-unknown):
+#: when it speaks, nobody could answer
+UNKNOWN = "fallback-unknown"
 #: marks this skill's own question to My Emkay's sync plugin, so its answer
 #: is told from other skills' (the plugin answers with message.response)
 SYNC_CONTEXT = "fallback_learn_sync"
@@ -100,6 +103,9 @@ class LearnSkill(PatientListening, FallbackSkill):
         self.add_event("ovos.sync.get.response", self.handle_sync_values)
         self.add_event("recognizer_loop:utterance", self.handle_heard)
         self.add_event("speak", self.handle_spoken)
+        # nobody could answer: remembered, to ask about later
+        self.add_event("complete_intent_failure", self.handle_unanswered)
+        self.add_event("ovos.intent.unmatched", self.handle_unanswered)
         self._register_always()
         self._ask_sync()
 
@@ -146,14 +152,15 @@ class LearnSkill(PatientListening, FallbackSkill):
     # -- the answers, by voice --------------------------------------------------
 
     def can_answer(self, message):
-        """Whether to be asked as a fallback: when a learned answer fits -
-        and also when it doesn't but what nobody answered is being
-        remembered (handle_fallback then notes it and says no)."""
+        """Whether to be asked as a fallback: only when a learned answer fits.
+
+        OVOS asks the fallbacks that can answer and picks the first of them,
+        so saying yes to everything would keep "I don't understand"
+        (ovos-skill-fallback-unknown) from ever being said. What nobody could
+        answer is remembered from the bus instead (handle_unanswered)."""
         utterances = message.data.get("utterances") or [message.data.get("utterance", "")]
         lang = message.data.get("lang") or self.lang
-        if any(self.learned.match(u, lang, self._ask_words())[0] for u in utterances):
-            return True
-        return bool(self._setting("collect"))
+        return any(self.learned.match(u, lang, self._ask_words())[0] for u in utterances)
 
     @fallback_handler(priority=95)
     def handle_fallback(self, message):
@@ -246,11 +253,27 @@ class LearnSkill(PatientListening, FallbackSkill):
         """Another skill answered what was just said: remember the pair, for
         "that's wrong". This skill's own lines are not answers to put right
         (its learned answers are noted where they are given)."""
-        if (message.context or {}).get("skill_id") == self.skill_id or not self._heard:
+        speaker = (message.context or {}).get("skill_id") or ""
+        if speaker == self.skill_id or not self._heard:
             return
+        if UNKNOWN in speaker:     # "I don't understand": nobody could answer
+            return self.handle_unanswered(message)
         utterance, lang, heard_at = self._heard
         if time.time() - heard_at <= ANSWER_WINDOW and not self._is_wrong(utterance):
             self._answered(utterance, lang, None)
+        self._heard = None             # answered: not one nobody could answer
+
+    def handle_unanswered(self, message):
+        """What was just said went unanswered (no skill took it, or only "I
+        don't understand" did): remembered, when that is switched on, so it
+        can be asked about later ("let's learn")."""
+        if not self._heard:
+            return
+        utterance, lang, heard_at = self._heard
+        self._heard = None             # noted once, however many say so
+        if self._setting("collect") and not self._learning and \
+                time.time() - heard_at <= ANSWER_WINDOW:
+            self.learned.note_unanswered(utterance, lang)
 
     def _answered(self, utterance, lang, item_id):
         self._last = {"question": utterance, "lang": lang, "item_id": item_id, "t": time.time()}

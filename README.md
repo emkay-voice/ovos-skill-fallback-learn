@@ -69,7 +69,9 @@ in the language taught and always in English too. Without that plugin installed,
 ## Let's learn
 
 Every question nobody could answer is remembered (on this device only, the last 100, for 30 days; not a
-single word, which is mostly something misheard; switch it off in the control panel). *"Let's learn"* goes through them – the ones asked most first – and asks: *"Earlier
+single word, which is mostly something misheard; switch it off in the control panel). It notices that from the bus –
+no skill took the question, or only *"I don't understand"* did – so as a fallback it only steps in when it
+has a learned answer, and the normal *"I don't understand"* is still said. *"Let's learn"* goes through them – the ones asked most first – and asks: *"Earlier
 someone asked: when does the bin lorry come. What should I answer?"* Answer it, say *"skip"*, *"forget
 it"*, or *"stop"*.
 

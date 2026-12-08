@@ -118,8 +118,34 @@ def test_can_answer(skill):
     assert skill.can_answer(msg) is False
     skill.learned.teach("what's the cat called", "Whiskers.", "en-US")
     assert skill.can_answer(msg) is True
+    # remembering what nobody answered must not make it say yes to everything:
+    # OVOS picks the first fallback that can answer, and "I don't understand" comes after
     skill.settings["collect"] = True
-    assert skill.can_answer(Message("x", {"utterances": ["something else entirely"], "lang": "en-US"})) is True
+    assert skill.can_answer(Message("x", {"utterances": ["something else entirely"], "lang": "en-US"})) is False
+
+
+def heard(skill, text):
+    skill.handle_heard(Message("recognizer_loop:utterance", {"utterances": [text], "lang": "en-US"}))
+
+
+def test_nobody_answered_is_remembered(skill):
+    heard(skill, "when does the bin lorry come")
+    skill.bus.emit(Message("complete_intent_failure"))
+    assert [q["utterance"] for q in skill.learned.open_questions("en")] == ["when does the bin lorry come"]
+
+
+def test_i_dont_understand_is_remembered(skill):
+    heard(skill, "what's the wifi password")
+    skill.bus.emit(Message("speak", {"utterance": "I don't understand."},
+                           {"skill_id": "ovos-skill-fallback-unknown.openvoiceos"}))
+    assert [q["utterance"] for q in skill.learned.open_questions("en")] == ["what's the wifi password"]
+
+
+def test_an_answer_is_not_remembered(skill):
+    heard(skill, "what time is it")
+    skill.bus.emit(Message("speak", {"utterance": "It's ten."}, {"skill_id": "ovos-skill-date-time.openvoiceos"}))
+    skill.bus.emit(Message("complete_intent_failure"))   # a later one, about nothing
+    assert skill.learned.open_questions("en") == []
 
 
 def test_remember_a_fact(skill):
