@@ -2,8 +2,18 @@
  "controlpanel": 1,
  "id": "learn",
  "title": "learn.title",
- "group": "everyday",
- "order": 72,
+ "group": "learning",
+ "groups": [
+  {
+   "id": "learning",
+   "title": {
+    "key": "nav.group.learning",
+    "label": "Learning"
+   },
+   "order": 8,
+   "level": "everyday"
+  }
+ ],
  "icon": "controlpanel.svg",
  "bus": "ovos.fallback_learn.",
  "blocks": [
