@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-skill-fallback-learn"
-version = "0.1.2"
+version = "0.1.3"
 description = "Teach the assistant answers: it asks about what it couldn't answer, and remembers what you tell it - on all your devices. Made for Emkay, works on any OpenVoiceOS."
 readme = "README.md"
 license = {text = "Apache-2.0"}
