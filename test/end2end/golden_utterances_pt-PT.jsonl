@@ -1,0 +1,12 @@
+{"utterance": "esquece a resposta a como se chama o gato", "lang": "pt-PT", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "forget.intent", "machine_generated": true}
+{"utterance": "vamos aprender", "lang": "pt-PT", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "learn.intent", "machine_generated": true}
+{"utterance": "hora de aprender", "lang": "pt-PT", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "learn.intent", "machine_generated": true}
+{"utterance": "pergunta-me o que não soubeste responder", "lang": "pt-PT", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "learn.intent", "machine_generated": true}
+{"utterance": "o que aprendeste", "lang": "pt-PT", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "o que eu te ensinei", "lang": "pt-PT", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "quanto aprendeste", "lang": "pt-PT", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "a resposta a como se chama o gato é Mimi", "lang": "pt-PT", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "teach.intent", "machine_generated": true}
+{"utterance": "quando eu digo boa noite tu dizes dorme bem", "lang": "pt-PT", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "teach.intent", "machine_generated": true}
+{"utterance": "isso está errado", "lang": "pt-PT", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "wrong.intent", "machine_generated": true}
+{"utterance": "isso não está certo", "lang": "pt-PT", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "wrong.intent", "machine_generated": true}
+{"utterance": "isso não é verdade", "lang": "pt-PT", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "wrong.intent", "machine_generated": true}

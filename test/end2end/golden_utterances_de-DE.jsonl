@@ -1,0 +1,12 @@
+{"utterance": "vergiss die Antwort auf wie heißt die Katze", "lang": "de-DE", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "forget.intent", "machine_generated": true}
+{"utterance": "lass uns lernen", "lang": "de-DE", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "learn.intent", "machine_generated": true}
+{"utterance": "zeit zum lernen", "lang": "de-DE", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "learn.intent", "machine_generated": true}
+{"utterance": "frag mich was du nicht beantworten konntest", "lang": "de-DE", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "learn.intent", "machine_generated": true}
+{"utterance": "was hast du gelernt", "lang": "de-DE", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "was habe ich dir beigebracht", "lang": "de-DE", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "wie viel hast du gelernt", "lang": "de-DE", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "die Antwort auf wie heißt die Katze ist Mieze", "lang": "de-DE", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "teach.intent", "machine_generated": true}
+{"utterance": "wenn ich gute Nacht sage sagst du schlaf gut", "lang": "de-DE", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "teach.intent", "machine_generated": true}
+{"utterance": "das ist falsch", "lang": "de-DE", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "wrong.intent", "machine_generated": true}
+{"utterance": "das stimmt nicht", "lang": "de-DE", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "wrong.intent", "machine_generated": true}
+{"utterance": "das ist nicht richtig", "lang": "de-DE", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "wrong.intent", "machine_generated": true}

@@ -1,0 +1,13 @@
+{"utterance": "glem svaret på hvad hedder katten", "lang": "da-DK", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "forget.intent", "machine_generated": true}
+{"utterance": "lad os lære", "lang": "da-DK", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "learn.intent", "machine_generated": true}
+{"utterance": "tid til at lære", "lang": "da-DK", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "learn.intent", "machine_generated": true}
+{"utterance": "spørg mig om det du ikke kunne svare på", "lang": "da-DK", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "learn.intent", "machine_generated": true}
+{"utterance": "hvad har du lært", "lang": "da-DK", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "hvad har jeg lært dig", "lang": "da-DK", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "hvor meget har du lært", "lang": "da-DK", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "husk at vores tandlæge er Hansen", "lang": "da-DK", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "remember.intent", "machine_generated": true}
+{"utterance": "svaret på hvad hedder katten er Mis", "lang": "da-DK", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "teach.intent", "machine_generated": true}
+{"utterance": "når jeg siger godnat så siger du sov godt", "lang": "da-DK", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "teach.intent", "machine_generated": true}
+{"utterance": "det er forkert", "lang": "da-DK", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "wrong.intent", "machine_generated": true}
+{"utterance": "det er ikke rigtigt", "lang": "da-DK", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "wrong.intent", "machine_generated": true}
+{"utterance": "det passer ikke", "lang": "da-DK", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "wrong.intent", "machine_generated": true}

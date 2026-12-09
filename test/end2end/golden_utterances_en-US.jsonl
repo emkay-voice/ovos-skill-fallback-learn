@@ -1,0 +1,13 @@
+{"utterance": "forget the answer to what's the cat called", "lang": "en-US", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "forget.intent", "machine_generated": true}
+{"utterance": "let's learn", "lang": "en-US", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "learn.intent", "machine_generated": true}
+{"utterance": "time to learn", "lang": "en-US", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "learn.intent", "machine_generated": true}
+{"utterance": "ask me what you couldn't answer", "lang": "en-US", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "learn.intent", "machine_generated": true}
+{"utterance": "what have you learned", "lang": "en-US", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "what have i taught you", "lang": "en-US", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "how much have you learned", "lang": "en-US", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "remember that our dentist is Dr Hansen", "lang": "en-US", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "remember.intent", "machine_generated": true}
+{"utterance": "the answer to what's the cat called is Whiskers", "lang": "en-US", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "teach.intent", "machine_generated": true}
+{"utterance": "when I say good night you say sleep well", "lang": "en-US", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "teach.intent", "machine_generated": true}
+{"utterance": "that's wrong", "lang": "en-US", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "wrong.intent", "machine_generated": true}
+{"utterance": "that is wrong", "lang": "en-US", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "wrong.intent", "machine_generated": true}
+{"utterance": "that's not right", "lang": "en-US", "skill_id": "ovos-skill-fallback-learn.emkay-voice", "intent_label": "wrong.intent", "machine_generated": true}
