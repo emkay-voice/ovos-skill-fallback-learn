@@ -1,4 +1,4 @@
-# <img src='icon.png' card_color='#00695C' width='50' height='50' style='vertical-align:bottom'/> Teach me
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-skill-fallback-learn/main/icon.png' card_color='#00695C' width='50' height='50' style='vertical-align:bottom'/> Teach me
 
 **Teach the assistant answers.** It remembers what nobody could answer and asks you about it later,
 and what you teach one device, your others know too. Made for [Emkay](https://emkay.ai), works on any
