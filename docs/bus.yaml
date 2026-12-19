@@ -1,0 +1,55 @@
+# The bus messages this repo sends and hears – read by the Emkay technical manual
+# (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
+
+emits:
+  ovos.sync.get:
+    when: ask My Emkay's sync plugin what your other devices have learned
+    data: '{ns}'
+  ovos.sync.set:
+    when: saves a value with My Emkay (ovos-PHAL-plugin-sync), so the user's other Emkays have it too
+    data: '{key, ns, value}'
+  padatious:register_intent:
+    when: learned answers marked "always" become intents of this skill, so they win over other skills; the rest
+      stay in the fallback
+    data: '{lang, name, samples, skill_id}'
+listens:
+  complete_intent_failure:
+    does: 'what was just said went unanswered (no skill took it, or only "I don''t understand" did): remembered,
+      when that is switched on, so it can be asked about later ("let''s learn")'
+  ovos.fallback_learn.answer:
+    does: 'control panel: one answer, to edit'
+  ovos.fallback_learn.answers:
+    does: 'control panel: the answers taught'
+  ovos.fallback_learn.clear:
+    does: 'control panel: forgets all the questions'
+  ovos.fallback_learn.edit:
+    does: 'control panel: saves a changed answer'
+  ovos.fallback_learn.export:
+    does: 'control panel: the answers as a file'
+  ovos.fallback_learn.export_json:
+    does: 'control panel: the answers as JSON'
+  ovos.fallback_learn.export_pdf:
+    does: 'control panel: the answers as a PDF'
+  ovos.fallback_learn.forget:
+    does: 'control panel: forgets an answer'
+  ovos.fallback_learn.form:
+    does: 'control panel: an empty form for an answer'
+  ovos.fallback_learn.import:
+    does: 'control panel: takes answers from a file'
+  ovos.fallback_learn.questions:
+    does: 'control panel: the questions nobody could answer'
+  ovos.fallback_learn.skip:
+    does: 'control panel: leaves a question unanswered'
+  ovos.fallback_learn.teach:
+    does: 'control panel: teaches an answer to a question'
+  ovos.intent.unmatched:
+    does: 'what was just said went unanswered (no skill took it, or only "I don''t understand" did): remembered,
+      when that is switched on, so it can be asked about later ("let''s learn")'
+  ovos.sync.changed:
+    does: a value synced from another of the user's devices changed
+  ovos.sync.get.response:
+    does: what your other devices have learned, taken in – only the answer to this skill's own question
+  recognizer_loop:utterance:
+    does: what was just said (recognizer_loop:utterance), so the answer to it can be put right
+  speak:
+    does: 'another skill answered what was just said: remember the pair, for "that''s wrong"'
