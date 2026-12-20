@@ -2,6 +2,7 @@
 import base64
 import json
 
+import pytest
 from ovos_bus_client.message import Message
 
 from conftest import sent
@@ -128,15 +129,19 @@ def heard(skill, text):
     skill.handle_heard(Message("recognizer_loop:utterance", {"utterances": [text], "lang": "en-US"}))
 
 
-def test_nobody_answered_is_remembered(skill):
+@pytest.mark.parametrize("names", [("complete_intent_failure",), ("ovos.intent.unmatched",),
+                                   ("ovos.intent.unmatched", "complete_intent_failure")])   # an alpha bus: both
+def test_nobody_answered_is_remembered(skill, names):
     heard(skill, "when does the bin lorry come")
-    skill.bus.emit(Message("complete_intent_failure"))
+    for name in names:
+        skill.bus.emit(Message(name))
     assert [q["utterance"] for q in skill.learned.open_questions("en")] == ["when does the bin lorry come"]
 
 
-def test_i_dont_understand_is_remembered(skill):
+@pytest.mark.parametrize("name", ["speak", "ovos.utterance.speak"])
+def test_i_dont_understand_is_remembered(skill, name):
     heard(skill, "what's the wifi password")
-    skill.bus.emit(Message("speak", {"utterance": "I don't understand."},
+    skill.bus.emit(Message(name, {"utterance": "I don't understand."},
                            {"skill_id": "ovos-skill-fallback-unknown.openvoiceos"}))
     assert [q["utterance"] for q in skill.learned.open_questions("en")] == ["what's the wifi password"]
 

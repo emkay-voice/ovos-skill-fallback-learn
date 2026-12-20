@@ -36,6 +36,7 @@ import threading
 import time
 
 from ovos_bus_client.message import Message
+from ovos_bus_names import add_event_both
 from ovos_patient_listening import PatientListening
 from ovos_utils import classproperty
 from ovos_utils.process_utils import RuntimeRequirements
@@ -101,11 +102,11 @@ class LearnSkill(PatientListening, FallbackSkill):
             self.add_event(BUS + msg_type, handler)
         self.add_event("ovos.sync.changed", self.handle_sync_changed)
         self.add_event("ovos.sync.get.response", self.handle_sync_values)
-        self.add_event("recognizer_loop:utterance", self.handle_heard)
-        self.add_event("speak", self.handle_spoken)
+        # under the old names and the ovos.* ones (ovos-bus-names), once
+        add_event_both(self, "recognizer_loop:utterance", self.handle_heard)
+        add_event_both(self, "speak", self.handle_spoken)
         # nobody could answer: remembered, to ask about later
-        self.add_event("complete_intent_failure", self.handle_unanswered)
-        self.add_event("ovos.intent.unmatched", self.handle_unanswered)
+        add_event_both(self, "complete_intent_failure", self.handle_unanswered)
         self._register_always()
         self._ask_sync()
 
